@@ -43,6 +43,9 @@ export function organizationNode(realReviews = []) {
     slogan: site.tagline,
     description: site.description,
     // Separates RemarkaPave from new-asphalt installers in Google's entity model.
+    // Materials/warranty policy - stated once here, referenced by every Service.
+    termsOfService:
+      'RemarkaPave will apply materials supplied by the customer, but only warrants work performed with its own commercial-grade product. If you want the warranty, we bring the material.',
     disambiguatingDescription:
       'Pavement maintenance and line striping contractor — maintains, repairs and restripes existing asphalt and concrete lots. Does not install new asphalt roadways or subdivisions.',
     logo: {
@@ -232,6 +235,8 @@ export function serviceSchema({ name, description, url, areaName, serviceType, a
     description,
     url: full,
     provider: { '@id': ORG },
+    termsOfService:
+      'Warranted when RemarkaPave supplies the material. Customer-supplied materials are applied but not warranted.',
     audience: {
       '@type': 'BusinessAudience',
       name: 'Commercial property owners, property managers, HOAs, churches, schools and municipalities',

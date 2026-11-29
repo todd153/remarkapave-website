@@ -77,6 +77,34 @@ export const towns = [
     local: 'from the antique shops of downtown Jenks to the shopping and dining along Riverwalk Crossing',
     intro: 'Jenks pulls in shoppers and tourists from across Green Country — a clean, clearly striped lot is part of the impression before they even walk in.',
   },
+  {
+    slug: 'stillwater-ok', name: 'Stillwater',
+    local: 'from the Oklahoma State University campus and the Strip to the retail and industrial corridors along Perkins Road and South Main',
+    intro: 'Stillwater runs on Oklahoma State University — game-day surges, constant student turnover, and year-round campus and retail traffic put heavy, visible wear on the lots here. Property owners across Payne County want striping and pavement work that holds up under that use and still reads clean.',
+    // Real completed job — renders as proof ONLY on the Stillwater striping page
+    // (jobProof.service must match a townServices key). Drop job photos into
+    // /public/images/gallery/stillwater/ and list them in `photos` to replace the placeholders.
+    jobProof: {
+      service: 'striping',
+      heading: 'A recent Stillwater striping job',
+      lead: 'A commercial re-stripe in south Stillwater, near Perkins — measured, laid out, and striped in a single visit.',
+      stats: [
+        { n: '65', label: 'parking stalls striped' },
+        { n: '4', label: 'ADA-compliant accessible stalls' },
+        { n: '150 ft', label: 'curb marking' },
+        { n: '80 ft', label: 'center line' },
+      ],
+      note: 'Measured layout, accessible stalls placed to code, and curb and center-line work itemized in a written quote — the same way every Payne County job is handled. We also striped a brand-new parking layout on fresh concrete at Oklahoma State University in Stillwater (below).',
+      photos: [], // e.g. { src: '/images/gallery/stillwater/stillwater-striping-01.jpg', alt: '65-stall lot striped in south Stillwater, OK' }
+      beforeAfter: {
+        before: '/images/gallery/osu-before.jpg',
+        after: '/images/gallery/osu-after.jpg',
+        beforeAlt: 'Blank new-poured concrete parking lot before striping at Oklahoma State University, Stillwater',
+        afterAlt: 'Freshly painted parking-stall layout on new concrete at Oklahoma State University, Stillwater',
+        caption: 'OSU, Stillwater — a brand-new parking layout striped on fresh concrete. Drag to compare.',
+      },
+    },
+  },
 ];
 
 // The 4 core services that get town pages, with kit metadata patterns.
