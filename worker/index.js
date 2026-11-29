@@ -126,7 +126,13 @@ async function handleAccept(request, env) {
       });
     }
     // Send acceptance notification to Todd
-    const emailResult = await sendAcceptanceEmail({ proposal_id, client_name, client_email }, env);
+    const str = (v) => (v == null ? '' : String(v)).slice(0, 2000);
+    const emailResult = await sendAcceptanceEmail({
+      proposal_id, client_name, client_email,
+      title: str(data.title), company: str(data.org), date: str(data.date),
+      selected_items: (Array.isArray(data.options) ? data.options : []).map(str).join('\n'),
+      total: str(data.total), page: str(data.page),
+    }, env);
     if (!emailResult) {
       return new Response(JSON.stringify({ error: 'Failed to send confirmation' }), {
         status: 502, headers: { 'content-type': 'application/json' },
@@ -158,6 +164,12 @@ async function sendAcceptanceEmail(acceptance, env) {
       proposal_id: acceptance.proposal_id,
       client_name: acceptance.client_name,
       client_email: acceptance.client_email,
+      title: acceptance.title,
+      company: acceptance.company,
+      signed_date: acceptance.date,
+      selected_items: acceptance.selected_items,
+      total: acceptance.total,
+      page: acceptance.page,
       accepted_at: new Date().toISOString(),
     }),
   });
