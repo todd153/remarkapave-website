@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairfield Inn Proposal Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: white letterhead, option cards on the left, sticky price summary on the right; one column on phones. */
+  --ink: #111418;
+  --muted: #5c6470;
+  --line: #dfe3ea;
+  --paper: #ffffff;
+  --wash: #f4f6fa;
+  --blue: #1257c9;
+  --yellow: #ffd21f;
+  --band: #111418;
+  --display: "Poppins", "Segoe UI", Arial, sans-serif;
+  --body: "Carlito", Calibri, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+header.lh { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--yellow); padding-bottom: 16px; }
+.letterhead { width: 100%; max-width: 760px; height: auto; display: block; }
+.num { width: 64px; font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 26px; color: var(--blue); letter-spacing: -0.01em; }
+.brand small { display: block; font-size: 11px; letter-spacing: 0.18em; color: var(--blue); font-weight: 600; text-transform: uppercase; }
+.contact { font-size: 14px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 16px; }
+.contact div::before { content: "• "; color: var(--blue); }
+h1 { font-family: var(--display); font-size: 30px; margin: 24px 0 2px; letter-spacing: 0.02em; text-wrap: balance; }
+.sub { color: var(--blue); font-weight: 700; margin: 0 0 16px; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin-bottom: 20px; }
+.meta .lbl { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.lead { max-width: 68ch; margin: 0 0 24px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+section.phase { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+.band { background: var(--band); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.band h2 { font-family: var(--display); font-size: 18px; margin: 0; }
+.band .amt { color: var(--yellow); font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.body { padding: 8px 16px 16px; }
+fieldset { border: 0; margin: 12px 0 0; padding: 0; }
+legend { font-family: var(--display); font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.opt { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; cursor: pointer; background: var(--paper); }
+.opt:hover { border-color: var(--blue); }
+.opt:has(input:checked) { border-color: var(--blue); background: #eef3fd; }
+.opt input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--blue); }
+.opt input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.opt .t { font-weight: 700; }
+.opt .d { color: var(--muted); font-size: 15px; }
+.opt .p { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+.tag.rec { background: #e3f4e6; color: #17602a; }
+.tag.warn { background: #fff4cc; color: #6b5300; }
+.fixed { display: flex; justify-content: space-between; padding: 8px 12px; color: var(--muted); font-size: 15px; }
+aside.sum { position: sticky; top: 16px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+aside .band h2 { font-size: 16px; }
+aside table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+aside td { padding: 6px 16px; font-size: 15px; }
+aside td:last-child { text-align: right; white-space: nowrap; }
+aside tr.h td { font-family: var(--display); font-weight: 600; padding-top: 14px; color: var(--ink); }
+aside tr.tot td { font-weight: 700; border-top: 1px solid var(--line); }
+aside tr.small td { color: var(--muted); font-size: 14px; }
+aside tr.grand td { background: var(--band); color: #fff; font-family: var(--display); font-weight: 700; padding: 12px 16px; }
+aside tr.grand td:last-child { color: var(--yellow); }
+.actions { padding: 16px; display: grid; gap: 10px; background: var(--wash); }
+button, .btn { font: inherit; font-weight: 700; border-radius: 8px; padding: 10px 14px; cursor: pointer; text-align: center; text-decoration: none; }
+.primary { background: var(--blue); color: #fff; border: 0; }
+.secondary { background: var(--paper); color: var(--blue); border: 1px solid var(--blue); }
+button:focus-visible, .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+#status { font-size: 14px; color: #17602a; min-height: 1.2em; margin: 0; }
+footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch; }
+@media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s, background .15s; } }
+.sign { padding: 14px 16px 4px; border-top: 1px solid var(--line); }
+.sign h3 { font-family: var(--display); font-size: 15px; margin: 0 0 6px; }
+.sign p { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+.sign label.f { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.sign input[type=text] { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 7px 9px; margin-top: 3px; border: 1px solid var(--line); border-radius: 6px; text-transform: none; letter-spacing: normal; color: var(--ink); }
+.sign input#sig { font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive; font-size: 24px; }
+.sign .agree { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14px; color: var(--ink); margin: 4px 0 10px; cursor: pointer; }
+.sign .agree input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
+.sign .stamp { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.btn.off, button.off { opacity: 0.45; pointer-events: none; }
+@media print { .actions button, .actions .btn, #status { display: none; } aside.sum { position: static; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="lh">
+    <img class="letterhead" src="rp-pro-26-026-letterhead.png" alt="RemarkaPave, Pavement Worthy of Attention. (580) 304-7225, Todd@remarkapave.com, remarkapave.com. Serving North Central OK and Tulsa Metro. Licensed and insured." width="1700" height="330">
+  </header>
+
+  <h1>PROPOSAL</h1>
+  <p class="sub">Build your package: Fairfield Inn &amp; Suites, Ponca City</p>
+  <div class="meta">
+    <div><div class="lbl">Prepared for</div>John Cyphert, Ruffin Properties<br>Fairfield Inn &amp; Suites<br>3405 N 14th St, Ponca City, OK 74601</div>
+    <div><div class="lbl">Details</div>Proposal RP-PRO-26-026<br>November 20, 2026 · Valid 30 days</div>
+  </div>
+  <p class="lead">Pick the options you want and your price updates as you go. When you're happy with it, send your selection to Todd and he'll send the final agreement to sign. Fall work fixes the walkway trip hazard and seals the cracks before freeze-thaw. Spring work seals the whole lot and restores every marking once it's 50°F and rising.</p>
+
+  <div class="grid">
+    <div>
+      <section class="phase">
+        <div class="band"><h2>Phase 1: fall repairs</h2><span class="amt" id="p1band">$0</span></div>
+        <div class="body">
+          <fieldset>
+            <legend>Walkway pothole and base failure (384 sq ft)</legend>
+            <label class="opt"><input type="radio" name="pothole" id="pot-full" value="full" checked><span><span class="t">Full-depth base repair</span><span class="tag rec">Recommended</span><br><span class="d">Saw-cut 12" into sound pavement, remove the failed area and earlier patch, rebuild the base, and place new hot mix. Fixes the cause. 12-month warranty.</span></span><span class="p">$4,800</span></label>
+            <label class="opt"><input type="radio" name="pothole" id="pot-temp" value="temp"><span><span class="t">Temporary pothole patch</span><span class="tag warn">Short-term</span><br><span class="d">Cold-patch the 25 sq ft open hole only. Removes the trip hazard, but the base keeps failing around it. No warranty.</span></span><span class="p">$875</span></label>
+            <label class="opt"><input type="radio" name="pothole" id="pot-none" value="none"><span><span class="t">No pothole work this fall</span><br><span class="d">The trip hazard stays in the walkway.</span></span><span class="p">$0</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Cracks</legend>
+            <label class="opt"><input type="checkbox" id="crack" checked><span><span class="t">Crack fill, about 1,750 LF (estimated)</span><br><span class="d">Every crack is cleaned out and dried, then filled with hot-pour rubberized filler. Late fall is the best time: cold pavement opens the cracks to their widest. The footage is an estimate; choose this and Todd measures exactly and confirms the price before work starts.</span></span><span class="p">$2,625</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>ADA parking signs</legend>
+            <label class="opt"><input type="radio" name="sign" id="sign-one" value="one" checked><span><span class="t">Replace the missing sign</span><br><span class="d">One sign on its existing pole.</span></span><span class="p">$105</span></label>
+            <label class="opt"><input type="radio" name="sign" id="sign-all" value="all"><span><span class="t">Full ADA sign compliance</span><br><span class="d">4 new taller poles with every sign at the 60" minimum height, including the missing one.</span></span><span class="p">$760</span></label>
+            <label class="opt"><input type="radio" name="sign" id="sign-none" value="none"><span><span class="t">No sign work</span></span><span class="p">$0</span></label>
+          </fieldset>
+          <div class="fixed"><span>Mobilization (added when Phase 1 has any work)</span><span>$350</span></div>
+        </div>
+      </section>
+
+      <section class="phase">
+        <div class="band"><h2>Phase 2: spring seal coat and striping</h2><span class="amt" id="p2band">$0</span></div>
+        <div class="body">
+          <fieldset>
+            <legend>Seal coat</legend>
+            <label class="opt"><input type="checkbox" id="seal" checked><span><span class="t">Two coats with sand and polymer, about 35,700 sq ft</span><span class="tag rec">Recommended</span><br><span class="d">About 16 oil spots degreased, then primed ($640). Two coats with sand ($12,495) and polymer in both coats ($2,856). Protects the pavement about 3 to 5 years. Done in two halves split at the entrance crosswalk, so a driveway and about half the parking, including ADA stalls, stay open each day. Targeting late March 2027 (week of March 22), weather permitting.</span></span><span class="p">$15,991</span></label>
+            <label class="opt"><input type="checkbox" id="container"><span><span class="t">The container will be moved before seal day</span><br><span class="d">Adds the 320 sq ft under the 40-foot container on the northeast side.</span></span><span class="p">$138</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Markings</legend>
+            <label class="opt"><input type="checkbox" id="stripe" checked><span><span class="t">Restripe stalls, ADA stalls, and crosswalk</span><br><span class="d">73 stall lines (<span id="lineprice">$876</span>), 4 ADA stalls with symbols and access aisles, signs not included ($450), entrance crosswalk with 8" lines ($200), and 2 paint color changes ($200).</span></span><span class="p" id="stripeprice">$1,726</span></label>
+            <label class="opt"><input type="checkbox" id="curb" checked><span><span class="t">Fire lane curbs and south stair entrance</span><br><span class="d">West and south fire lane curbs (144 LF) and the south stair entrance, red with white NO PARKING FIRE LANE stencils.</span></span><span class="p">$435</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Fire lane signs</legend>
+            <label class="opt" for="signs"><span></span><span><span class="t">NO PARKING FIRE LANE signs, installed with posts</span><br><span class="d">None are posted today. The Ponca City fire marshal sets whether they're required and how many. $175 each in soil or asphalt, $275 each where the post goes through concrete and has to be core-drilled and set in new concrete. Front entrance signs go through concrete; north and south side signs may go in soil.<br>Signs in soil or asphalt: <input class="num" type="number" id="signs" min="0" max="12" step="1" value="0"> &nbsp; Signs in concrete: <input class="num" type="number" id="signsc" min="0" max="12" step="1" value="0"></span></span><span class="p" id="signprice">$0</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Reserve your spring date</legend>
+            <p class="d" style="margin:0 0 8px">Pay a quarter of the spring deposit now (<span id="earlyamt">$0</span>) to hold the start date you choose. It counts toward your deposit. Pick one bonus:</p>
+            <label class="opt"><input type="radio" name="reserve" id="res-save" value="save"><span><span class="t">Save 3% on Phase 2</span><br><span class="d">Takes 3% off the spring work (<span id="earlysave">$0</span>).</span></span><span class="p" id="earlyprice">–$0</span></label>
+            <label class="opt"><input type="radio" name="reserve" id="res-lock" value="lock"><span><span class="t">Lock in this price</span><br><span class="d">Our supplier holds quotes for only 30 days and warns that material prices can swing by spring. We absorb increases up to 10%. Above that, only the amount over 10% is added.</span></span><span class="p">$0</span></label>
+            <label class="opt"><input type="radio" name="reserve" id="res-none" value="none" checked><span><span class="t">Don't reserve now</span><br><span class="d">Pay the regular 50% deposit when you schedule. Current pricing is good for 30 days.</span></span><span class="p">$0</span></label>
+            <p class="d" style="margin:8px 0 0">Either bonus holds through the start date you choose, and weather delays don't count against you. Fully refundable if you cancel at least 60 days before the start date (by January 21, 2027 for a March 22 start). Cancel after that and everything is refunded except a $500 cancellation fee. Reschedule instead and the full amount still counts toward your deposit.</p>
+          </fieldset>
+          <div class="fixed"><span>Mobilization (added when Phase 2 has any work)</span><span>$350</span></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sum" aria-live="polite">
+      <div class="band"><h2>Your price</h2></div>
+      <table>
+        <tbody id="sumrows"></tbody>
+      </table>
+      <div class="sign">
+        <h3>Sign and accept</h3>
+        <p>Signing here accepts the options selected on this page, the pricing shown, and the proposal's terms. Todd confirms your start date after he receives it.</p>
+        <label class="f">Printed name<input type="text" id="sname" autocomplete="name"></label>
+        <label class="f">Title<input type="text" id="stitle" autocomplete="organization-title"></label>
+        <label class="f">Signature (type your full name)<input type="text" id="sig" autocomplete="off"></label>
+        <label class="agree"><input type="checkbox" id="sagree"><span>I'm authorized to sign for the Owner, and I agree to sign this electronically.</span></label>
+        <p class="stamp" id="stamp"></p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" id="mail" href="#">Email my signed selection to Todd</a>
+        <button class="secondary" id="copy" type="button">Copy my signed selection</button>
+        <button class="secondary" id="print" type="button">Print or save a signed copy</button>
+        <p id="status"></p>
+        <p class="note">Questions? Email Todd@remarkapave.com or call (580) 304-7225.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    Payment: 50% deposit to schedule each phase, balance invoiced on completion, Net 30. Checks payable to RemarkaPave LLC, 2857 Duane Ave, Ponca City, OK 74604. Seal coat and paint need 50°F and rising; weather delays are rescheduled at no charge. Measurements are verified on site before work starts. We also offer snow removal and day porter service; ask for a quote.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+  var MOB = 350;
+
+  function radio(name) { return document.querySelector('input[name="' + name + '"]:checked').value; }
+
+  function calc() {
+    var p1 = [], p2 = [];
+    var pot = radio("pothole");
+    if (pot === "full") p1.push(["Full-depth base repair", 4800]);
+    if (pot === "temp") p1.push(["Temporary pothole patch", 875]);
+    if ($("crack").checked) p1.push(["Crack fill", 2625]);
+    var sign = radio("sign");
+    if (sign === "one") p1.push(["Replace missing ADA sign", 105]);
+    if (sign === "all") p1.push(["Full ADA sign compliance", 760]);
+    if (p1.length) p1.push(["Mobilization", MOB]);
+
+    var seal = $("seal").checked;
+    $("container").disabled = !seal;
+    if (!seal) $("container").checked = false;
+    var lines = seal ? 876 : 584;
+    $("lineprice").textContent = fmt(lines);
+    $("stripeprice").textContent = fmt(lines + 850);
+    var nSigns = Math.max(0, Math.min(12, parseInt($("signs").value, 10) || 0));
+    var nSignsC = Math.max(0, Math.min(12, parseInt($("signsc").value, 10) || 0));
+    var signCost = nSigns * 175 + nSignsC * 275;
+    $("signprice").textContent = fmt(signCost);
+    if (seal) p2.push(["Seal coat, 2 coats, sand, polymer, oil spots", 15991]);
+    if ($("container").checked) p2.push(["Seal under the container", 138]);
+    if ($("stripe").checked) p2.push(["Stall, ADA, and crosswalk striping", lines + 850]);
+    if ($("curb").checked) p2.push(["Fire lane curbs and south stair entrance", 435]);
+    if (nSigns + nSignsC > 0) p2.push(["Fire lane signs (" + (nSigns + nSignsC) + ")", signCost]);
+    if (p2.length) p2.push(["Mobilization", MOB]);
+
+    var sum = function (a) { return a.reduce(function (s, r) { return s + r[1]; }, 0); };
+    var t1 = sum(p1), t2pre = sum(p2);
+    if (t2pre === 0) $("res-none").checked = true;
+    ["res-save", "res-lock"].forEach(function (id) { $(id).disabled = t2pre === 0; });
+    var res = radio("reserve");
+    var earlyOn = res === "save";
+    var reserved = res !== "none";
+    var save = Math.round(t2pre * 0.03);
+    var t2 = earlyOn ? t2pre - save : t2pre;
+    var dep2 = t2 * 0.5;
+    var earlyAmt = Math.round(dep2 * 0.25);
+    $("earlyamt").textContent = fmt(Math.round(t2 * 0.5 * 0.25));
+    $("earlysave").textContent = fmt(save);
+    $("earlyprice").textContent = "–" + fmt(save);
+
+    $("p1band").textContent = fmt(t1);
+    $("p2band").textContent = fmt(t2);
+
+    var rows = [];
+    rows.push('<tr class="h"><td>Phase 1: fall</td><td></td></tr>');
+    if (!p1.length) rows.push('<tr class="small"><td>Nothing selected</td><td>$0</td></tr>');
+    p1.forEach(function (r) { rows.push("<tr><td>" + r[0] + "</td><td>" + fmt(r[1]) + "</td></tr>"); });
+    if (p1.length) {
+      rows.push('<tr class="tot"><td>Phase 1 total</td><td>' + fmt(t1) + "</td></tr>");
+      rows.push('<tr class="small"><td>Deposit to schedule (50%)</td><td>' + fmt(t1 / 2) + "</td></tr>");
+    }
+    rows.push('<tr class="h"><td>Phase 2: spring</td><td></td></tr>');
+    if (!p2.length) rows.push('<tr class="small"><td>Nothing selected</td><td>$0</td></tr>');
+    p2.forEach(function (r) { rows.push("<tr><td>" + r[0] + "</td><td>" + fmt(r[1]) + "</td></tr>"); });
+    if (earlyOn) rows.push("<tr><td>Early reservation savings (3%)</td><td>–" + fmt(save) + "</td></tr>");
+    if (p2.length) {
+      rows.push('<tr class="tot"><td>Phase 2 total</td><td>' + fmt(t2) + "</td></tr>");
+      if (res === "lock") rows.push('<tr class="small"><td>Price locked (up to 10% material increase)</td><td></td></tr>');
+      if (reserved) {
+        rows.push('<tr class="small"><td>Pay now to reserve</td><td>' + fmt(earlyAmt) + "</td></tr>");
+        rows.push('<tr class="small"><td>Rest of deposit at scheduling</td><td>' + fmt(dep2 - earlyAmt) + "</td></tr>");
+      } else {
+        rows.push('<tr class="small"><td>Deposit to schedule (50%)</td><td>' + fmt(dep2) + "</td></tr>");
+      }
+    }
+    rows.push('<tr class="grand"><td>Both phases</td><td>' + fmt(t1 + t2) + "</td></tr>");
+    $("sumrows").innerHTML = rows.join("");
+
+    var text = "Fairfield Inn & Suites, 3405 N 14th St, Ponca City, OK 74601\nProposal RP-PRO-26-026\nSelected package:\n\nPHASE 1 (fall)\n" +
+      (p1.length ? p1.map(function (r) { return "- " + r[0] + ": " + fmt(r[1]); }).join("\n") + "\nPhase 1 total: " + fmt(t1) : "- Nothing selected") +
+      "\n\nPHASE 2 (spring)\n" +
+      (p2.length ? p2.map(function (r) { return "- " + r[0] + ": " + fmt(r[1]); }).join("\n") +
+        (earlyOn ? "\n- Early reservation savings (3%): -" + fmt(save) : "") +
+        (res === "lock" ? "\n- Price lock (up to 10% material increase)" : "") +
+        (reserved ? "\nPay now to reserve: " + fmt(earlyAmt) : "") +
+        "\nPhase 2 total: " + fmt(t2) : "- Nothing selected") +
+      "\n\nBoth phases: " + fmt(t1 + t2);
+    var sname = $("sname").value.trim(), stitle = $("stitle").value.trim(), sig = $("sig").value.trim();
+    var signed = sname && sig && $("sagree").checked;
+    var now = new Date();
+    var when = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ", " + now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    $("stamp").textContent = signed ? "Signed " + when : "Fill in your name, signature, and the checkbox to sign.";
+    text += "\n\nACCEPTANCE\nI accept the options selected, the pricing shown, and the terms of proposal RP-PRO-26-026.\n" +
+      "Signature: /s/ " + sig + "\nPrinted name: " + sname + (stitle ? "\nTitle: " + stitle : "") + "\nOwner: Ruffin Properties\nSigned electronically: " + when;
+    ["mail", "copy", "print"].forEach(function (id) { $(id).classList.toggle("off", !signed); $(id).setAttribute("aria-disabled", String(!signed)); });
+    $("mail").href = "mailto:Todd@remarkapave.com?subject=" + encodeURIComponent("Signed: Fairfield Inn selection, RP-PRO-26-026") + "&body=" + encodeURIComponent(text);
+    $("copy").dataset.text = text;
+  }
+
+  document.querySelectorAll("input").forEach(function (el) { el.addEventListener("change", calc); el.addEventListener("input", calc); });
+  $("copy").addEventListener("click", function () {
+    var t = this.dataset.text;
+    try {
+      navigator.clipboard.writeText(t).then(function () {
+        $("status").textContent = "Copied. Paste it into an email or text to Todd.";
+      }, function () { $("status").textContent = "Copy didn't work here. Email Todd@remarkapave.com instead."; });
+    } catch (e) { $("status").textContent = "Copy didn't work here. Email Todd@remarkapave.com instead."; }
+  });
+  $("print").addEventListener("click", function () { window.print(); });
+  calc();
+})();
+</script>
+</body>
+</html>
