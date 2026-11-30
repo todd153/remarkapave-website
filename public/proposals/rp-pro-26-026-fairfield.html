@@ -138,11 +138,12 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
         <div class="body">
           <fieldset>
             <legend>Seal coat</legend>
-            <p class="d" style="margin:0 0 8px">Every option includes sand for traction and polymer for bond and wear. Fast-dry additive included at no charge, so it cures faster on cool spring days. About 16 oil spots degreased, then primed.</p>
-            <label class="opt"><input type="radio" name="seal" id="seal-two" value="two" checked><span><span class="t">Two coats on the whole lot, about 35,700 sq ft</span><span class="tag rec">Recommended</span><br><span class="d">Protects the pavement about 3 to 5 years. Done in two halves split at the entrance crosswalk, so a driveway and about half the parking, including ADA stalls, stay open each day. Targeting late March 2027 (week of March 22), weather permitting.</span></span><span class="p">$15,991</span></label>
-            <label class="opt"><input type="radio" name="seal" id="seal-mix" value="mix"><span><span class="t">Two coats in the drive lanes, one coat in the stalls</span><br><span class="d">Puts the second coat where traffic wears it most (about 24,200 sq ft of drive lanes, measured before work starts). The stalls get one coat.</span></span><span class="p">$13,806</span></label>
-            <label class="opt"><input type="radio" name="seal" id="seal-one" value="one"><span><span class="t">One coat on the whole lot</span><br><span class="d">Lowest cost. Protects the pavement about 2 to 3 years, so it needs resealing sooner.</span></span><span class="p">$9,208</span></label>
+            <p class="d" style="margin:0 0 8px">Every option includes sand for traction, and the sealer comes with polymer already mixed in for bond and wear. About 16 oil spots degreased, then primed. The lot is broomed and blown off before sealing.</p>
+            <label class="opt"><input type="radio" name="seal" id="seal-two" value="two" checked><span><span class="t">Two coats on the whole lot, about 35,700 sq ft</span><span class="tag rec">Recommended</span><br><span class="d">Protects the pavement about 3 to 5 years. Done in two halves split at the entrance crosswalk, so a driveway and about half the parking, including ADA stalls, stay open each day. Targeting late March 2027 (week of March 22), weather permitting.</span></span><span class="p" id="sp-two">$14,563</span></label>
+            <label class="opt"><input type="radio" name="seal" id="seal-mix" value="mix"><span><span class="t">Two coats in the drive lanes, one coat in the stalls</span><br><span class="d">Puts the second coat where traffic wears it most (about 24,200 sq ft of drive lanes, measured before work starts). The stalls get one coat.</span></span><span class="p" id="sp-mix">$12,608</span></label>
+            <label class="opt"><input type="radio" name="seal" id="seal-one" value="one"><span><span class="t">One coat on the whole lot</span><br><span class="d">Lowest cost. Protects the pavement about 2 to 3 years, so it needs resealing sooner.</span></span><span class="p" id="sp-one">$8,494</span></label>
             <label class="opt"><input type="radio" name="seal" id="seal-none" value="none"><span><span class="t">No seal coat this spring</span><br><span class="d">Striping goes over the existing pavement.</span></span><span class="p">$0</span></label>
+            <label class="opt"><input type="checkbox" id="nofd"><span><span class="t">Leave out the fast-dry additive</span><br><span class="d">Fast-dry is included in every seal option. It helps the sealer cure faster on cool spring days, so the lot reopens sooner. Leave it out to save.</span></span><span class="p" id="fdprice">–$0</span></label>
             <label class="opt"><input type="checkbox" id="container"><span><span class="t">The container will be moved before seal day</span><br><span class="d">Adds the 320 sq ft under the 40-foot container on the northeast side.</span></span><span class="p" id="contprice">$138</span></label>
           </fieldset>
           <fieldset>
@@ -216,9 +217,15 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
     if (p1.length) p1.push(["Mobilization", MOB]);
 
     var sealOpt = radio("seal");
-    var SEAL = { two: ["Seal coat, 2 coats, sand, polymer, fast-dry, oil spots", 15991, 138], mix: ["Seal coat, 2 coats drive lanes / 1 coat stalls, sand, polymer, fast-dry, oil spots", 13806, 77], one: ["Seal coat, 1 coat, sand, polymer, fast-dry, oil spots", 9208, 77] };
+    var noFd = $("nofd").checked;
+    var SEAL = { two: ["Seal coat, 2 coats", 13135, 1428, 112, 125], mix: ["Seal coat, 2 coats drive lanes / 1 coat stalls", 11410, 1198, 64, 70], one: ["Seal coat, 1 coat", 7780, 714, 64, 70] };
+    ["two", "mix", "one"].forEach(function (k) { $("sp-" + k).textContent = fmt(SEAL[k][1] + (noFd ? 0 : SEAL[k][2])); });
     var seal = sealOpt !== "none";
-    $("contprice").textContent = fmt(seal ? SEAL[sealOpt][2] : 138);
+    $("nofd").disabled = !seal;
+    if (!seal) $("nofd").checked = false;
+    $("fdprice").textContent = "–" + fmt(seal ? SEAL[sealOpt][2] : 0);
+    var contCost = seal ? (noFd ? SEAL[sealOpt][3] : SEAL[sealOpt][4]) : 125;
+    $("contprice").textContent = fmt(contCost);
     $("container").disabled = !seal;
     if (!seal) $("container").checked = false;
     var lines = seal ? 876 : 584;
@@ -228,8 +235,8 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
     var nSignsC = Math.max(0, Math.min(12, parseInt($("signsc").value, 10) || 0));
     var signCost = nSigns * 175 + nSignsC * 275;
     $("signprice").textContent = fmt(signCost);
-    if (seal) p2.push([SEAL[sealOpt][0], SEAL[sealOpt][1]]);
-    if ($("container").checked) p2.push(["Seal under the container", SEAL[sealOpt][2]]);
+    if (seal) p2.push([SEAL[sealOpt][0] + (noFd ? ", no fast-dry" : ", fast-dry") + ", sand, oil spots", SEAL[sealOpt][1] + (noFd ? 0 : SEAL[sealOpt][2])]);
+    if ($("container").checked) p2.push(["Seal under the container", contCost]);
     if ($("stripe").checked) p2.push(["Stall, ADA, and crosswalk striping", lines + 850]);
     if ($("curb").checked) p2.push(["Fire lane curbs and south stair entrance", 435]);
     if (nSigns + nSignsC > 0) p2.push(["Fire lane signs (" + (nSigns + nSignsC) + ")", signCost]);

@@ -80,7 +80,7 @@ button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
   </div>
 
   <div class="actions"><button type="button" id="print">Print or save as PDF</button></div>
-  <p class="note">RemarkaPave's seal coat prices: two coats on the whole lot $15,991, two coats in the drive lanes and one in the stalls $13,806, or one coat $9,208. Each includes sand, polymer, the fast-dry additive, and oil-spot prep. Questions? Call Todd at (580) 304-7225.</p>
+  <p class="note">RemarkaPave's seal coat prices: two coats on the whole lot $14,563, two coats in the drive lanes and one in the stalls $12,608, or one coat $8,494. Each includes sand, polymer, the fast-dry additive, and oil-spot prep. Questions? Call Todd at (580) 304-7225.</p>
 </div>
 
 <script>
@@ -88,16 +88,15 @@ button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
   var ROWS = [
     ["How many coats?", "Two coats last about twice as long as one. A low price is often one coat.", "Two", "One-coat and lanes-only options available"],
     ["Is sand mixed in?", "Sand gives traction so the surface isn't slick, and helps it wear longer.", "Yes, both coats", ""],
-    ["Is polymer added?", "Polymer helps the sealer grip the pavement and resist wear. Without it, sealer flakes off sooner.", "Yes, both coats", ""],
-    ["Is a fast-dry additive used?", "Helps the sealer cure faster, so the lot reopens sooner, especially on cool days.", "Yes, no charge", ""],
+    ["Is polymer added?", "Polymer helps the sealer grip the pavement and resist wear. Without it, sealer flakes off sooner.", "Yes, mixed into the sealer", ""],
+    ["Is a fast-dry additive used?", "Helps the sealer cure faster, so the lot reopens sooner, especially on cool days.", "Yes, included", "Can be left out to save"],
     ["How are oil spots handled?", "Sealer won't stick to oil. Spots should be degreased and primed first, or they peel.", "Degreased and primed", "About 16 spots"],
-    ["Are cracks filled before sealing?", "Sealer doesn't fill cracks. Unfilled cracks let water in and keep growing under the new seal.", "Yes, hot-pour rubber", "Fall, in Phase 1"],
-    ["Is the lot cleaned first?", "Sealer only sticks to a clean surface. The lot should be blown off or swept.", "Yes, blown off", ""],
+    ["Is the lot cleaned first?", "Sealer only sticks to a clean surface. The lot should be broomed and blown off.", "Yes, broomed and blown off", ""],
     ["Is restriping included?", "New sealer covers the old lines. Restriping is a separate cost if it isn't included.", "Yes", "Separate line, $1,726"],
     ["What's the warranty?", "Ask how long and what it covers.", "12 months", "Workmanship"],
     ["Insured?", "Ask for a certificate of insurance showing liability and workers' comp.", "Yes", "Liability and workers' comp"],
     ["Square feet bid", "Make sure every bid covers the same area. A smaller number can make a bid look cheaper.", "35,700", "", "sf"],
-    ["Seal coat price", "The seal coat line only, without striping or repairs.", "$15,991", "Two coats on the whole lot, including oil-spot prep", "price"]
+    ["Seal coat price", "The seal coat line only, without striping or repairs.", "$14,563", "Two coats on the whole lot, including oil-spot prep", "price"]
   ];
   var host = document.getElementById("rows");
   ROWS.forEach(function (r, i) {
@@ -116,7 +115,7 @@ button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
   var num = function (v) { var n = parseFloat(String(v || "").replace(/[$,\s]/g, "")); return isFinite(n) && n > 0 ? n : null; };
   var per = function (p, s) { return p && s ? "$" + (p / s).toFixed(2) + " per sq ft" : "Fill in price and sq ft"; };
   function calc() {
-    document.getElementById("psf1").textContent = per(15991, 35700);
+    document.getElementById("psf1").textContent = per(14563, 35700);
     [2, 3].forEach(function (n) {
       document.getElementById("psf" + n).textContent = per(num(document.getElementById("price" + n).value), num(document.getElementById("sf" + n).value));
       var name = document.getElementById("n" + n).value.trim() || "Bid " + n;
