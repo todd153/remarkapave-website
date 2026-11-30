@@ -58,7 +58,10 @@ legend { font-family: var(--display); font-weight: 600; font-size: 15px; margin-
 .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
 .tag.rec { background: #e3f4e6; color: #17602a; }
 .tag.warn { background: #fff4cc; color: #6b5300; }
-.fixed { display: flex; justify-content: space-between; padding: 8px 12px; color: var(--muted); font-size: 15px; }
+.fixed { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 12px; color: var(--muted); font-size: 15px; }
+.fixed .ft { color: var(--ink); font-weight: 700; }
+.fixed .fd { font-size: 14px; }
+.fixed .fp { white-space: nowrap; color: var(--ink); font-weight: 700; }
 aside.sum { position: sticky; top: 16px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 aside .band h2 { font-size: 16px; }
 aside table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -126,7 +129,7 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
             <label class="opt"><input type="radio" name="sign" id="sign-all" value="all"><span><span class="t">Full ADA sign compliance</span><br><span class="d">4 new taller poles with every sign at the 60" minimum height, including the missing one.</span></span><span class="p">$760</span></label>
             <label class="opt"><input type="radio" name="sign" id="sign-none" value="none"><span><span class="t">No sign work</span></span><span class="p">$0</span></label>
           </fieldset>
-          <div class="fixed"><span>Mobilization (added when Phase 1 has any work)</span><span>$350</span></div>
+          <div class="fixed"><span><span class="ft">Mobilization</span><br><span class="fd">Added to Phase 1 when any Phase 1 work is selected.</span></span><span class="fp">$350</span></div>
         </div>
       </section>
 
@@ -155,7 +158,7 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
             <label class="opt"><input type="radio" name="reserve" id="res-none" value="none" checked><span><span class="t">Don't reserve now</span><br><span class="d">Pay the regular 50% deposit when you schedule. Current pricing is good for 30 days.</span></span><span class="p">$0</span></label>
             <p class="d" style="margin:8px 0 0">Either bonus holds through the start date you choose, and weather delays don't count against you. Fully refundable if you cancel at least 60 days before the start date (by January 21, 2027 for a March 22 start). Cancel after that and everything is refunded except a $500 cancellation fee. Reschedule instead and the full amount still counts toward your deposit.</p>
           </fieldset>
-          <div class="fixed"><span>Mobilization (added when Phase 2 has any work)</span><span>$350</span></div>
+          <div class="fixed"><span><span class="ft">Mobilization</span><br><span class="fd">Added to Phase 2 when any Phase 2 work is selected.</span></span><span class="fp">$350</span></div>
         </div>
       </section>
     </div>
