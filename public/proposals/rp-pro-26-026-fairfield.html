@@ -156,12 +156,13 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
             <label class="opt" for="signs"><span></span><span><span class="t">NO PARKING FIRE LANE signs, installed with posts</span><br><span class="d">None are posted today. The Ponca City fire marshal sets whether they're required and how many. $175 each in soil or asphalt, $275 each where the post goes through concrete and has to be core-drilled and set in new concrete. Front entrance signs go through concrete; north and south side signs may go in soil.<br>Signs in soil or asphalt: <input class="num" type="number" id="signs" min="0" max="12" step="1" value="0"> &nbsp; Signs in concrete: <input class="num" type="number" id="signsc" min="0" max="12" step="1" value="0"></span></span><span class="p" id="signprice">$0</span></label>
           </fieldset>
           <fieldset>
-            <legend>Reserve your spring date</legend>
-            <p class="d" style="margin:0 0 8px">Pay a quarter of the spring deposit now (<span id="earlyamt">$0</span>) to hold the start date you choose. It counts toward your deposit. Pick one bonus:</p>
-            <label class="opt"><input type="radio" name="reserve" id="res-save" value="save"><span><span class="t">Save 3% on Phase 2</span><br><span class="d">Takes 3% off the spring work (<span id="earlysave">$0</span>).</span></span><span class="p" id="earlyprice">–$0</span></label>
-            <label class="opt"><input type="radio" name="reserve" id="res-lock" value="lock"><span><span class="t">Lock in this price</span><br><span class="d">Our supplier holds quotes for only 30 days and warns that material prices can swing by spring. We absorb increases up to 10%. Above that, only the amount over 10% is added.</span></span><span class="p">$0</span></label>
+            <legend>How you pay for spring</legend>
+            <p class="d" style="margin:0 0 8px">Each of the first three holds the start date you choose.</p>
+            <label class="opt"><input type="radio" name="reserve" id="res-save" value="save"><span><span class="t">Reserve early and save 3% on Phase 2</span><br><span class="d">Pay a quarter of the spring deposit now (<span id="amt-save">$0</span>). It counts toward your deposit and takes 3% off the spring work (<span id="earlysave">$0</span>).</span></span><span class="p" id="earlyprice">–$0</span></label>
+            <label class="opt"><input type="radio" name="reserve" id="res-lock" value="lock"><span><span class="t">Reserve early and lock in this price</span><br><span class="d">Pay a quarter of the spring deposit now (<span id="amt-lock">$0</span>). It counts toward your deposit. Our supplier holds quotes for only 30 days and warns that material prices can swing by spring. We absorb increases up to 10%. Above that, only the amount over 10% is added.</span></span><span class="p">$0</span></label>
+            <label class="opt"><input type="radio" name="reserve" id="res-care" value="care"><span><span class="t">Pay monthly with RemarkaCare</span><br><span class="d">25% down now (<span id="care-down">$0</span>), then <span id="care-mo">$0</span> a month for 24 months, starting the month after the spring work is done. Each year of the plan includes an inspection and up to 200 linear feet of new crack fill at no charge. Striping touch-ups are 15% off. If the plan ends early, the unpaid balance comes due.</span></span><span class="p" id="care-price">$0/mo</span></label>
             <label class="opt"><input type="radio" name="reserve" id="res-none" value="none" checked><span><span class="t">Don't reserve now</span><br><span class="d">Pay the regular 50% deposit when you schedule. Current pricing is good for 30 days.</span></span><span class="p">$0</span></label>
-            <p class="d" style="margin:8px 0 0">Either bonus holds through the start date you choose, and weather delays don't count against you. Fully refundable if you cancel at least 60 days before the start date (by January 21, 2027 for a March 22 start). Cancel after that and everything is refunded except a $500 cancellation fee. Reschedule instead and the full amount still counts toward your deposit.</p>
+            <p class="d" style="margin:8px 0 0">Your price and start date hold through the date you choose, and weather delays don't count against you. Money paid now is fully refundable if you cancel at least 60 days before the start date (by January 21, 2027 for a March 22 start). Cancel after that and everything is refunded except a $500 cancellation fee. Reschedule instead and the full amount still counts toward your deposit.</p>
           </fieldset>
           <div class="fixed"><span><span class="ft">Mobilization</span><br><span class="fd">Added to Phase 2 when any Phase 2 work is selected.</span></span><span class="fp">$350</span></div>
         </div>
@@ -245,15 +246,22 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
     var sum = function (a) { return a.reduce(function (s, r) { return s + r[1]; }, 0); };
     var t1 = sum(p1), t2pre = sum(p2);
     if (t2pre === 0) $("res-none").checked = true;
-    ["res-save", "res-lock"].forEach(function (id) { $(id).disabled = t2pre === 0; });
+    ["res-save", "res-lock", "res-care"].forEach(function (id) { $(id).disabled = t2pre === 0; });
     var res = radio("reserve");
     var earlyOn = res === "save";
-    var reserved = res !== "none";
+    var reserved = res === "save" || res === "lock";
+    var care = res === "care";
+    var careDown = Math.round(t2pre * 0.25);
+    var careMo = Math.round((t2pre - careDown) / 24);
+    $("care-down").textContent = fmt(careDown);
+    $("care-mo").textContent = fmt(careMo);
+    $("care-price").textContent = fmt(careMo) + "/mo";
     var save = Math.round(t2pre * 0.03);
     var t2 = earlyOn ? t2pre - save : t2pre;
     var dep2 = t2 * 0.5;
     var earlyAmt = Math.round(dep2 * 0.25);
-    $("earlyamt").textContent = fmt(Math.round(t2 * 0.5 * 0.25));
+    $("amt-save").textContent = fmt(Math.round((t2pre - save) * 0.5 * 0.25));
+    $("amt-lock").textContent = fmt(Math.round(t2pre * 0.5 * 0.25));
     $("earlysave").textContent = fmt(save);
     $("earlyprice").textContent = "–" + fmt(save);
 
@@ -275,7 +283,11 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
     if (p2.length) {
       rows.push('<tr class="tot"><td>Phase 2 total</td><td>' + fmt(t2) + "</td></tr>");
       if (res === "lock") rows.push('<tr class="small"><td>Price locked (up to 10% material increase)</td><td></td></tr>');
-      if (reserved) {
+      if (care) {
+        rows.push('<tr class="small"><td>RemarkaCare: 25% down now</td><td>' + fmt(careDown) + "</td></tr>");
+        rows.push('<tr class="small"><td>Then 24 monthly payments</td><td>' + fmt(careMo) + "/mo</td></tr>");
+        rows.push('<tr class="small"><td>Yearly inspection and up to 200 LF crack fill included</td><td></td></tr>');
+      } else if (reserved) {
         rows.push('<tr class="small"><td>Pay now to reserve</td><td>' + fmt(earlyAmt) + "</td></tr>");
         rows.push('<tr class="small"><td>Rest of deposit at scheduling</td><td>' + fmt(dep2 - earlyAmt) + "</td></tr>");
       } else {
@@ -292,6 +304,7 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
         (earlyOn ? "\n- Early reservation savings (3%): -" + fmt(save) : "") +
         (res === "lock" ? "\n- Price lock (up to 10% material increase)" : "") +
         (reserved ? "\nPay now to reserve: " + fmt(earlyAmt) : "") +
+        (care ? "\nRemarkaCare: " + fmt(careDown) + " down now, then " + fmt(careMo) + "/mo for 24 months (yearly inspection and up to 200 LF crack fill included)" : "") +
         "\nPhase 2 total: " + fmt(t2) : "- Nothing selected") +
       "\n\nBoth phases: " + fmt(t1 + t2);
     var sname = $("sname").value.trim(), stitle = $("stitle").value.trim(), sig = $("sig").value.trim();
