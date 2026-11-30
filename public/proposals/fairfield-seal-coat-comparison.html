@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seal Coat Bid Comparison, Fairfield Inn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #111418; --muted: #5c6470; --line: #dfe3ea; --paper: #fff; --wash: #f4f6fa;
+  --blue: #1257c9; --yellow: #ffd21f; --band: #111418;
+  --display: "Poppins", "Segoe UI", Arial, sans-serif;
+  --body: "Carlito", Calibri, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+header.lh { border-bottom: 3px solid var(--yellow); padding-bottom: 12px; }
+.letterhead { width: 100%; max-width: 520px; height: auto; display: block; }
+h1 { font-family: var(--display); font-size: 26px; margin: 20px 0 4px; text-wrap: balance; }
+.sub { color: var(--blue); font-weight: 700; margin: 0 0 12px; }
+.lead { margin: 0 0 18px; max-width: 70ch; }
+.names { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 18px; }
+.names label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+input.f { display: block; width: 100%; font: inherit; font-size: 16px; padding: 7px 9px; margin-top: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+input.f:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--blue); }
+.row { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 12px; align-items: start; }
+.row.head { background: var(--band); color: #fff; border-color: var(--band); font-family: var(--display); font-weight: 600; font-size: 14px; }
+.row.head span:nth-child(2) { color: var(--yellow); }
+.q { font-family: var(--display); font-weight: 600; font-size: 16px; }
+.why { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.rp { font-weight: 700; }
+.rp small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+.cell .lbl { display: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.row.total { background: var(--wash); }
+.psf { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.actions { margin: 18px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+button { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--blue); background: var(--blue); color: #fff; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.note { color: var(--muted); font-size: 14px; margin-top: 14px; max-width: 70ch; }
+@media (max-width: 760px) {
+  .row { grid-template-columns: 1fr; gap: 8px; }
+  .row.head { display: none; }
+  .cell .lbl { display: block; }
+  .names { grid-template-columns: 1fr; }
+}
+@media print {
+  .actions { display: none; }
+  .row { break-inside: avoid; }
+  input.f { border: none; border-bottom: 1px solid #999; border-radius: 0; padding: 2px 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="lh">
+    <img class="letterhead" src="rp-pro-26-026-letterhead.png" alt="RemarkaPave, Pavement Worthy of Attention. (580) 304-7225, Todd@remarkapave.com, remarkapave.com." width="1700" height="330">
+  </header>
+
+  <h1>Seal coat bid comparison</h1>
+  <p class="sub">Fairfield Inn &amp; Suites, 3405 N 14th St, Ponca City</p>
+  <p class="lead">Two seal coat bids can look alike and be very different jobs. Ask each contractor these questions and type their answers in. The last row works out each bid's price per square foot, so you're comparing the same thing.</p>
+
+  <div class="names">
+    <label>Bid 2 contractor<input class="f" id="n2" placeholder="Company name"></label>
+    <label>Bid 3 contractor<input class="f" id="n3" placeholder="Company name"></label>
+  </div>
+
+  <div class="row head" aria-hidden="true"><span>What to ask</span><span>RemarkaPave</span><span id="h2">Bid 2</span><span id="h3">Bid 3</span></div>
+  <div id="rows"></div>
+
+  <div class="row total">
+    <div><div class="q">Price per square foot</div><div class="why">Total divided by square feet. The fairest single number to compare.</div></div>
+    <div class="cell"><div class="lbl">RemarkaPave</div><span class="psf" id="psf1"></span></div>
+    <div class="cell"><div class="lbl lbl2">Bid 2</div><span class="psf" id="psf2">Fill in price and sq ft</span></div>
+    <div class="cell"><div class="lbl lbl3">Bid 3</div><span class="psf" id="psf3">Fill in price and sq ft</span></div>
+  </div>
+
+  <div class="actions"><button type="button" id="print">Print or save as PDF</button></div>
+  <p class="note">RemarkaPave's seal coat prices: two coats on the whole lot $15,991, two coats in the drive lanes and one in the stalls $13,806, or one coat $9,208. Each includes sand, polymer, the fast-dry additive, and oil-spot prep. Questions? Call Todd at (580) 304-7225.</p>
+</div>
+
+<script>
+(function () {
+  var ROWS = [
+    ["How many coats?", "Two coats last about twice as long as one. A low price is often one coat.", "Two", "One-coat and lanes-only options available"],
+    ["Is sand mixed in?", "Sand gives traction so the surface isn't slick, and helps it wear longer.", "Yes, both coats", ""],
+    ["Is polymer added?", "Polymer helps the sealer grip the pavement and resist wear. Without it, sealer flakes off sooner.", "Yes, both coats", ""],
+    ["Is a fast-dry additive used?", "Helps the sealer cure faster, so the lot reopens sooner, especially on cool days.", "Yes, no charge", ""],
+    ["How are oil spots handled?", "Sealer won't stick to oil. Spots should be degreased and primed first, or they peel.", "Degreased and primed", "About 16 spots"],
+    ["Are cracks filled before sealing?", "Sealer doesn't fill cracks. Unfilled cracks let water in and keep growing under the new seal.", "Yes, hot-pour rubber", "Fall, in Phase 1"],
+    ["Is the lot cleaned first?", "Sealer only sticks to a clean surface. The lot should be blown off or swept.", "Yes, blown off", ""],
+    ["Is restriping included?", "New sealer covers the old lines. Restriping is a separate cost if it isn't included.", "Yes", "Separate line, $1,726"],
+    ["What's the warranty?", "Ask how long and what it covers.", "12 months", "Workmanship"],
+    ["Insured?", "Ask for a certificate of insurance showing liability and workers' comp.", "Yes", "Liability and workers' comp"],
+    ["Square feet bid", "Make sure every bid covers the same area. A smaller number can make a bid look cheaper.", "35,700", "", "sf"],
+    ["Seal coat price", "The seal coat line only, without striping or repairs.", "$15,991", "Two coats on the whole lot, including oil-spot prep", "price"]
+  ];
+  var host = document.getElementById("rows");
+  ROWS.forEach(function (r, i) {
+    var d = document.createElement("div");
+    d.className = "row";
+    var type = r[4] || "";
+    var mk = function (n) {
+      return '<div class="cell"><div class="lbl lbl' + n + '">Bid ' + n + '</div><input class="f" aria-label="' + r[0] + ', bid ' + n + '"' +
+        (type ? ' id="' + type + n + '" inputmode="decimal"' : "") + '></div>';
+    };
+    d.innerHTML = '<div><div class="q">' + r[0] + '</div><div class="why">' + r[1] + '</div></div>' +
+      '<div class="cell"><div class="lbl">RemarkaPave</div><div class="rp">' + r[2] + (r[3] ? "<small>" + r[3] + "</small>" : "") + '</div></div>' +
+      mk(2) + mk(3);
+    host.appendChild(d);
+  });
+  var num = function (v) { var n = parseFloat(String(v || "").replace(/[$,\s]/g, "")); return isFinite(n) && n > 0 ? n : null; };
+  var per = function (p, s) { return p && s ? "$" + (p / s).toFixed(2) + " per sq ft" : "Fill in price and sq ft"; };
+  function calc() {
+    document.getElementById("psf1").textContent = per(15991, 35700);
+    [2, 3].forEach(function (n) {
+      document.getElementById("psf" + n).textContent = per(num(document.getElementById("price" + n).value), num(document.getElementById("sf" + n).value));
+      var name = document.getElementById("n" + n).value.trim() || "Bid " + n;
+      document.getElementById("h" + n).textContent = name;
+      document.querySelectorAll(".lbl" + n).forEach(function (el) { el.textContent = name; });
+    });
+  }
+  document.addEventListener("input", calc);
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+  calc();
+})();
+</script>
+</body>
+</html>

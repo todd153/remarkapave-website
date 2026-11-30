@@ -106,7 +106,7 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
     <div><div class="lbl">Prepared for</div>John Cyphert, Ruffin Properties<br>Fairfield Inn &amp; Suites<br>3405 N 14th St, Ponca City, OK 74601</div>
     <div><div class="lbl">Details</div>Proposal RP-PRO-26-026<br>November 20, 2026 · Valid 30 days</div>
   </div>
-  <p class="lead">Pick the options you want and your price updates as you go. When you're happy with it, send your selection to Todd and he'll send the final agreement to sign. Fall work fixes the walkway trip hazard and seals the cracks before freeze-thaw. Spring work seals the whole lot and restores every marking once it's 50°F and rising.</p>
+  <p class="lead">Pick the options you want and your price updates as you go. When you're happy with it, sign at the bottom and send your selection to Todd. Fall work fixes the walkway trip hazard and seals the cracks before freeze-thaw. Spring work seals the whole lot and restores every marking once it's 50°F and rising.</p>
 
   <div class="grid">
     <div>
@@ -138,8 +138,12 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
         <div class="body">
           <fieldset>
             <legend>Seal coat</legend>
-            <label class="opt"><input type="checkbox" id="seal" checked><span><span class="t">Two coats with sand and polymer, about 35,700 sq ft</span><span class="tag rec">Recommended</span><br><span class="d">About 16 oil spots degreased, then primed ($640). Two coats with sand ($12,495) and polymer in both coats ($2,856). Protects the pavement about 3 to 5 years. Done in two halves split at the entrance crosswalk, so a driveway and about half the parking, including ADA stalls, stay open each day. Targeting late March 2027 (week of March 22), weather permitting.</span></span><span class="p">$15,991</span></label>
-            <label class="opt"><input type="checkbox" id="container"><span><span class="t">The container will be moved before seal day</span><br><span class="d">Adds the 320 sq ft under the 40-foot container on the northeast side.</span></span><span class="p">$138</span></label>
+            <p class="d" style="margin:0 0 8px">Every option includes sand for traction and polymer for bond and wear. Fast-dry additive included at no charge, so it cures faster on cool spring days. About 16 oil spots degreased, then primed.</p>
+            <label class="opt"><input type="radio" name="seal" id="seal-two" value="two" checked><span><span class="t">Two coats on the whole lot, about 35,700 sq ft</span><span class="tag rec">Recommended</span><br><span class="d">Protects the pavement about 3 to 5 years. Done in two halves split at the entrance crosswalk, so a driveway and about half the parking, including ADA stalls, stay open each day. Targeting late March 2027 (week of March 22), weather permitting.</span></span><span class="p">$15,991</span></label>
+            <label class="opt"><input type="radio" name="seal" id="seal-mix" value="mix"><span><span class="t">Two coats in the drive lanes, one coat in the stalls</span><br><span class="d">Puts the second coat where traffic wears it most (about 24,200 sq ft of drive lanes, measured before work starts). The stalls get one coat.</span></span><span class="p">$13,806</span></label>
+            <label class="opt"><input type="radio" name="seal" id="seal-one" value="one"><span><span class="t">One coat on the whole lot</span><br><span class="d">Lowest cost. Protects the pavement about 2 to 3 years, so it needs resealing sooner.</span></span><span class="p">$9,208</span></label>
+            <label class="opt"><input type="radio" name="seal" id="seal-none" value="none"><span><span class="t">No seal coat this spring</span><br><span class="d">Striping goes over the existing pavement.</span></span><span class="p">$0</span></label>
+            <label class="opt"><input type="checkbox" id="container"><span><span class="t">The container will be moved before seal day</span><br><span class="d">Adds the 320 sq ft under the 40-foot container on the northeast side.</span></span><span class="p" id="contprice">$138</span></label>
           </fieldset>
           <fieldset>
             <legend>Markings</legend>
@@ -211,7 +215,10 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
     if (sign === "all") p1.push(["Full ADA sign compliance", 760]);
     if (p1.length) p1.push(["Mobilization", MOB]);
 
-    var seal = $("seal").checked;
+    var sealOpt = radio("seal");
+    var SEAL = { two: ["Seal coat, 2 coats, sand, polymer, fast-dry, oil spots", 15991, 138], mix: ["Seal coat, 2 coats drive lanes / 1 coat stalls, sand, polymer, fast-dry, oil spots", 13806, 77], one: ["Seal coat, 1 coat, sand, polymer, fast-dry, oil spots", 9208, 77] };
+    var seal = sealOpt !== "none";
+    $("contprice").textContent = fmt(seal ? SEAL[sealOpt][2] : 138);
     $("container").disabled = !seal;
     if (!seal) $("container").checked = false;
     var lines = seal ? 876 : 584;
@@ -221,8 +228,8 @@ footer { margin-top: 28px; font-size: 14px; color: var(--muted); max-width: 72ch
     var nSignsC = Math.max(0, Math.min(12, parseInt($("signsc").value, 10) || 0));
     var signCost = nSigns * 175 + nSignsC * 275;
     $("signprice").textContent = fmt(signCost);
-    if (seal) p2.push(["Seal coat, 2 coats, sand, polymer, oil spots", 15991]);
-    if ($("container").checked) p2.push(["Seal under the container", 138]);
+    if (seal) p2.push([SEAL[sealOpt][0], SEAL[sealOpt][1]]);
+    if ($("container").checked) p2.push(["Seal under the container", SEAL[sealOpt][2]]);
     if ($("stripe").checked) p2.push(["Stall, ADA, and crosswalk striping", lines + 850]);
     if ($("curb").checked) p2.push(["Fire lane curbs and south stair entrance", 435]);
     if (nSigns + nSignsC > 0) p2.push(["Fire lane signs (" + (nSigns + nSignsC) + ")", signCost]);
