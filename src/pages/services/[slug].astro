@@ -236,6 +236,11 @@ const potholeNearby = (() => {
                     afterAlt={body.town.jobProof.beforeAfter.afterAlt}
                     caption={body.town.jobProof.beforeAfter.caption}
                   />
+                  {body.town.jobProof.beforeAfter.storyUrl && (
+                    <p style="margin-top:12px; text-align:center;">
+                      <a href={body.town.jobProof.beforeAfter.storyUrl}>Read the full OSU project story &rarr;</a>
+                    </p>
+                  )}
                 </div>
               )}
             </div>

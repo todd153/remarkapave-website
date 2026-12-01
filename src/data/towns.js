@@ -102,6 +102,7 @@ export const towns = [
         beforeAlt: 'Blank new-poured concrete parking lot before striping at Oklahoma State University, Stillwater',
         afterAlt: 'Freshly painted parking-stall layout on new concrete at Oklahoma State University, Stillwater',
         caption: 'OSU, Stillwater — a brand-new parking layout striped on fresh concrete. Drag to compare.',
+        storyUrl: '/gallery/osu-stillwater-parking-lot/',
       },
     },
   },
