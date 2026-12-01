@@ -144,7 +144,12 @@
     .ed{border-bottom:none;}
     [contenteditable]:hover,[contenteditable]:focus{background:none; box-shadow:none;}
     .photo .delphoto{display:none;} .photos:empty{display:none;}
-    @page{size:letter; margin:0;}
+    /* Page number on every printed sheet. Counts physical sheets, so it stays
+       right when the line-items page runs onto a second sheet or the photo
+       page is added. The 0.3in bottom margin is where the number prints. */
+    @page{size:letter; margin:0 0 0.3in 0;
+      @bottom-center{content:"Page " counter(page) " of " counter(pages); font:8pt -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#555555;}
+    }
   }
 </style>
 </head>
@@ -296,7 +301,7 @@
     <div class="hright">
       <div class="qp">TERMS &amp; CONDITIONS</div>
       <div class="qnum"><span class="tc-num">[[PROPOSAL-NO]]</span></div>
-      <div class="qmeta">Page 2 of 3</div>
+      <div class="qmeta">Terms 1&ndash;7</div>
     </div>
   </div>
   <div class="yrule"></div>
@@ -347,7 +352,7 @@
     <div class="hright">
       <div class="qp">TERMS &amp; CONDITIONS</div>
       <div class="qnum"><span class="tc-num">[[PROPOSAL-NO]]</span></div>
-      <div class="qmeta">Page 3 of 3</div>
+      <div class="qmeta">Terms 8&ndash;13 &amp; signatures</div>
     </div>
   </div>
   <div class="yrule"></div>
@@ -496,6 +501,8 @@
       total: document.getElementById("grand").textContent,
       page: location.href, finalized: true
     };
+    // Field names /api/accept requires (worker/index.js handleAccept).
+    Object.assign(p, { proposal_id: p.proposal, client_name: p.name, client_email: p.email });
     msg.style.color = ""; msg.textContent = "Finalizing…";
     try{
       const r = await fetch("/api/accept", { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify(p) });
