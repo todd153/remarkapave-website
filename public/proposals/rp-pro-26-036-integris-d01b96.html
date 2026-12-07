@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integris Sign Replacement Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* RemarkaPave brand kit v1.6: royal blue, safety yellow, black bands, Poppins headings, Carlito body. */
+  --blue: #1B4DE4;
+  --yellow: #FFD200;
+  --black: #0D0D0D;
+  --ink: #1A1A1A;
+  --grey: #5A5A5A;
+  --lightblue: #EEF2FE;
+  --line: #DCE1EA;
+  --paper: #FFFFFF;
+  --good: #17602A;
+  --display: "Poppins", Montserrat, Arial, sans-serif;
+  --body: "Carlito", Calibri, Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+header.lh { border-bottom: 3px solid var(--yellow); padding-bottom: 12px; }
+header.lh img { width: 100%; max-width: 760px; height: auto; display: block; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: 0.04em; margin: 24px 0 2px; }
+.sub { font-family: var(--display); color: var(--blue); font-weight: 600; margin: 0 0 16px; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin-bottom: 20px; }
+.lbl { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey); }
+.lead { max-width: 68ch; margin: 0 0 24px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+section.card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+.band { background: var(--black); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.band h2 { font-family: var(--display); font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; }
+.band .amt { color: var(--yellow); font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.body { padding: 12px 16px 16px; }
+.opt { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; padding: 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; cursor: pointer; }
+.opt:hover { border-color: var(--blue); }
+.opt:has(input:checked) { border-color: var(--blue); background: var(--lightblue); }
+.opt input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--blue); }
+.opt input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.opt .t { font-family: var(--display); font-weight: 600; }
+.opt ul { margin: 4px 0 0; padding-left: 18px; color: var(--grey); font-size: 15px; }
+.opt .p { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.opt .p .now { font-family: var(--display); font-weight: 700; color: var(--blue); font-size: 19px; display: block; }
+.opt .p .was { color: var(--grey); font-size: 14px; text-decoration: line-through; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; background: #E3F4E6; color: var(--good); font-family: var(--body); }
+.gw { background: var(--lightblue); border-left: 4px solid var(--blue); padding: 10px 14px; border-radius: 6px; margin: 4px 0 6px; font-size: 15px; }
+table.scope { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.scope th { text-align: left; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); border-bottom: 2px solid var(--line); padding: 6px 8px; }
+table.scope td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top; }
+table.scope td.q { text-align: center; font-variant-numeric: tabular-nums; }
+.inc { margin: 12px 0 0; padding-left: 18px; font-size: 15px; }
+.find li { margin-bottom: 6px; }
+aside.sum { position: sticky; top: 16px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+aside table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+aside td { padding: 7px 16px; font-size: 15px; }
+aside td:last-child { text-align: right; white-space: nowrap; }
+aside tr.disc td { color: var(--blue); font-weight: 700; }
+aside tr.small td { color: var(--grey); font-size: 14px; }
+aside tr.grand td { background: var(--black); color: #fff; font-family: var(--display); font-weight: 700; padding: 12px 16px; }
+aside tr.grand td:last-child { color: var(--yellow); font-size: 20px; }
+.sign { padding: 12px 16px; border-top: 1px solid var(--line); }
+.sign h3 { font-family: var(--display); font-size: 15px; margin: 0 0 6px; }
+.sign p { font-size: 14px; color: var(--grey); margin: 0 0 10px; }
+.sign label.f { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); margin-bottom: 8px; }
+.sign input[type=text] { display: block; width: 100%; font: inherit; font-size: 16px; padding: 7px 9px; margin-top: 3px; border: 1px solid var(--line); border-radius: 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.sign input#sig { font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive; font-size: 24px; }
+.sign .agree { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14px; margin: 4px 0 10px; cursor: pointer; }
+.sign .stamp { font-size: 13px; color: var(--grey); margin: 0; }
+.actions { display: grid; gap: 8px; padding: 0 16px 16px; }
+button, .btn { font: inherit; font-weight: 700; border-radius: 8px; padding: 10px 14px; cursor: pointer; text-align: center; text-decoration: none; }
+.primary { background: var(--blue); color: #fff; border: 2px solid var(--blue); }
+.secondary { background: #fff; color: var(--blue); border: 2px solid var(--blue); }
+.btn.off, button.off { opacity: 0.45; pointer-events: none; }
+.note { font-size: 13px; color: var(--grey); margin: 0; }
+#status { font-size: 14px; color: var(--good); min-height: 1.2em; margin: 0; }
+footer { margin-top: 28px; font-size: 14px; color: var(--grey); max-width: 72ch; }
+footer ul { padding-left: 18px; }
+@media print { .actions button, .actions .btn, #status { display: none; } aside.sum { position: static; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="lh">
+    <img src="/proposals/letterhead.png" alt="RemarkaPave. We make pavement remarkable. (580) 304-7225, Todd@remarkapave.com, remarkapave.com. Serving North Central OK and Tulsa Metro. Licensed and insured.">
+  </header>
+
+  <h1>PROPOSAL</h1>
+  <p class="sub">Campus sign replacement: Integris Health Ponca City</p>
+  <div class="meta">
+    <div><div class="lbl">Prepared for</div>Jennifer Morrison<br>Facilities Management, Integris Health<br>Ponca City, OK</div>
+    <div><div class="lbl">Details</div>Proposal RP-PRO-26-036<br>December 7, 2026 · Valid 30 days<br>RemarkaPave LLC — Ponca City, OK</div>
+  </div>
+  <p class="lead">RemarkaPave replaces 35 faded and damaged signs across the campus, including 4 new accessible-parking signs for the MOB lot. Pick an option and your price updates. When you're ready, sign at the bottom and send your selection to Todd.</p>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <div class="band"><h2>Choose your option</h2><span class="amt" id="bandamt">$0</span></div>
+        <div class="body">
+          <div class="gw"><strong>Thank you for being a repeat client.</strong> Every option includes 5% off. Better and Best also include 2 Van Accessible plaques at no charge.</div>
+
+          <label class="opt"><input type="radio" name="tier" value="good"><span><span class="t">Good</span>
+            <ul><li>Engineer-grade reflective aluminum on all regulatory and accessible-parking signs</li><li>Standard aluminum on informational signs</li><li>Stainless steel bolts, nuts, and washers mounted direct to the post</li></ul></span>
+            <span class="p"><span class="now" id="p-good"></span><span class="was" id="w-good"></span></span></label>
+
+          <label class="opt"><input type="radio" name="tier" value="better" checked><span><span class="t">Better</span><span class="tag">Recommended</span>
+            <ul><li>Commercial-grade reflective aluminum on every sign</li><li>Protective overlay film on the large fire lane, drop-off, and emergency vehicle signs</li><li>Stainless steel hardware with cast-aluminum brackets on round and square posts</li><li>2 Van Accessible plaques included free</li></ul></span>
+            <span class="p"><span class="now" id="p-better"></span><span class="was" id="w-better"></span></span></label>
+
+          <label class="opt"><input type="radio" name="tier" value="best"><span><span class="t">Best</span>
+            <ul><li>Heavy-gauge aluminum with high-intensity and diamond-grade sheeting on fire lane, emergency vehicle, and Do Not Enter signs</li><li>Tamper-resistant clamps and one-way security bolts on every sign</li><li>2 Van Accessible plaques included free</li></ul></span>
+            <span class="p"><span class="now" id="p-best"></span><span class="was" id="w-best"></span></span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="band"><h2>Scope of work</h2><span class="amt">35 signs</span></div>
+        <div class="body">
+          <table class="scope">
+            <thead><tr><th>Sign</th><th>Qty</th><th>Location</th></tr></thead>
+            <tbody>
+              <tr><td>No Parking – Drop Off / Pickup Only (30" x 24")</td><td class="q">5</td><td>Both sides of the ER, east and west of the main entrance</td></tr>
+              <tr><td>No Parking – Fire Lane (30" x 24")</td><td class="q">3</td><td>Emergency vehicle route (2), main entrance (1)</td></tr>
+              <tr><td>Authorized Emergency Vehicles Only (30" x 24")</td><td class="q">2</td><td>Emergency vehicle route</td></tr>
+              <tr><td>Do Not Enter</td><td class="q">4</td><td>Entrance (2), emergency vehicle route (2)</td></tr>
+              <tr><td>Accessible parking (18" x 12")</td><td class="q">12</td><td>Main lot (6), MOB lot (2 replaced, 4 new)</td></tr>
+              <tr><td>Security Cameras in Use (18" x 24")</td><td class="q">2</td><td>Employee entrance</td></tr>
+              <tr><td>No Parking Any Time (18" x 12")</td><td class="q">1</td><td>South of the MOB and outpatient entrance</td></tr>
+              <tr><td>Reserved for Doctors (18" x 12")</td><td class="q">1</td><td>Outpatient lot</td></tr>
+              <tr><td>Reserved for RML Courier, custom (18" x 12")</td><td class="q">1</td><td>Southwest MOB lot</td></tr>
+              <tr><td>Private Parking (18" x 12")</td><td class="q">1</td><td>Southwest MOB lot</td></tr>
+              <tr><td>No Skateboarding, Bicycling, or Rollerblading (14" x 20")</td><td class="q">1</td><td>Southwest MOB lot</td></tr>
+              <tr><td>Parking by Permit Only (18" x 18")</td><td class="q">1</td><td>Employee parking</td></tr>
+              <tr><td>No Firearms Allowed on Property, door decal (10" x 7")</td><td class="q">1</td><td>Southwest door of the MOB</td></tr>
+            </tbody>
+          </table>
+          <ul class="inc">
+            <li>Pre-order walk to confirm each sign face, post type, and post size</li>
+            <li>Removal and disposal of all old signs and rusted hardware</li>
+            <li>New posts set in concrete for the 4 new accessible-parking signs</li>
+            <li>Signs mounted at the correct height, level, and facing traffic</li>
+            <li>Before-and-after photos of every sign location</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="band"><h2>What we found on the walk</h2></div>
+        <div class="body">
+          <ul class="find">
+            <li>Several signs are cracked, faded, or torn, and much of the mounting hardware is rusted. Faded fire lane and accessible-parking signs are harder to enforce and can draw attention in an inspection.</li>
+            <li>The MOB lot has 2 posted accessible-parking signs; this proposal adds 4 more so each accessible stall there is signed.</li>
+            <li>With 12 accessible stalls on campus, accessibility guidelines call for at least 2 van-accessible stalls with a Van Accessible plaque. Better and Best include those plaques at no charge.</li>
+            <li>The 30" x 24" signs are custom sizes and ship 3 to 5 business days after proof approval. RemarkaPave confirms the fire lane sign color and wording with the Ponca City fire marshal before ordering.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sum" aria-live="polite">
+      <div class="band"><h2>Your price</h2></div>
+      <table><tbody id="sumrows"></tbody></table>
+      <div class="sign">
+        <h3>Sign and accept</h3>
+        <p>Signing here accepts the option selected on this page, the pricing shown, and the proposal's terms. Todd confirms your install date after he receives it.</p>
+        <label class="f">Printed name<input type="text" id="sname" autocomplete="name"></label>
+        <label class="f">Title<input type="text" id="stitle" autocomplete="organization-title"></label>
+        <label class="f">PO number (if you have one)<input type="text" id="po" autocomplete="off"></label>
+        <label class="f">Signature (type your full name)<input type="text" id="sig" autocomplete="off"></label>
+        <label class="agree"><input type="checkbox" id="sagree"><span>I'm authorized to sign for Integris Health, and I agree to sign this electronically.</span></label>
+        <p class="stamp" id="stamp"></p>
+      </div>
+      <div class="actions">
+        <a class="btn primary" id="mail" href="#">Email my signed selection to Todd</a>
+        <button class="secondary" id="copy" type="button">Copy my signed selection</button>
+        <button class="secondary" id="print" type="button">Print or save a signed copy</button>
+        <p id="status"></p>
+        <p class="note">Questions? Email Todd@remarkapave.com or call (580) 304-7225.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <ul>
+      <li><strong>Payment:</strong> 50% deposit.</li>
+      <li><strong>Schedule:</strong> install is scheduled after the deposit and sign delivery, typically 2 to 3 weeks out. Weather delays don't count against the schedule.</li>
+      <li><strong>Counts:</strong> quantities come from the site walk and are confirmed on the pre-order walk. Any added sign or post is priced and approved in writing first.</li>
+      <li><strong>Site access:</strong> work times are coordinated with Facilities, with a clear path kept at the ER and main entrance at all times.</li>
+      <li><strong>Warranty:</strong> 1-year workmanship warranty on installation. It doesn't cover vehicle strikes, vandalism, or theft.</li>
+      <li><strong>Valid:</strong> 30 days from December 7, 2026.</li>
+    </ul>
+    <p>Thank you for the opportunity. We look forward to working with you. — Todd Bush, RemarkaPave LLC</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+  var TIERS = {
+    good:   { name: "Good",   base: 5435, plaques: false },
+    better: { name: "Better", base: 6615, plaques: true },
+    best:   { name: "Best",   base: 8500, plaques: true }
+  };
+  var DISC = 0.05, PLAQUE_VALUE = 150;
+  function disc(t) { return Math.round(TIERS[t].base * DISC); }
+  function net(t) { return TIERS[t].base - disc(t); }
+
+  Object.keys(TIERS).forEach(function (k) { $("p-" + k).textContent = fmt(net(k)); $("w-" + k).textContent = fmt(TIERS[k].base); });
+
+  function calc() {
+    var k = document.querySelector('input[name="tier"]:checked').value;
+    var t = TIERS[k], d = disc(k), total = net(k);
+    $("bandamt").textContent = fmt(total);
+    var rows = [];
+    rows.push("<tr><td>" + t.name + " option, 35 signs</td><td>" + fmt(t.base) + "</td></tr>");
+    if (t.plaques) rows.push('<tr class="disc"><td>2 Van Accessible plaques (' + fmt(PLAQUE_VALUE) + ' value)</td><td>Free</td></tr>');
+    rows.push('<tr class="disc"><td>Repeat client discount (5%)</td><td>–' + fmt(d) + "</td></tr>");
+    rows.push('<tr class="grand"><td>Total</td><td>' + fmt(total) + "</td></tr>");
+    rows.push('<tr class="small"><td>Deposit (50%)</td><td>' + fmt(total / 2) + "</td></tr>");
+    $("sumrows").innerHTML = rows.join("");
+
+    var sname = $("sname").value.trim(), stitle = $("stitle").value.trim(), sig = $("sig").value.trim(), po = $("po").value.trim();
+    var signed = sname && sig && $("sagree").checked;
+    var now = new Date();
+    var when = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ", " + now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    $("stamp").textContent = signed ? "Signed " + when : "Fill in your name, signature, and the checkbox to sign.";
+    var text = "Integris Health Ponca City: campus sign replacement\nProposal RP-PRO-26-036\n\nSelected option: " + t.name + "\n" +
+      "- " + t.name + " option, 35 signs: " + fmt(t.base) + "\n" +
+      (t.plaques ? "- 2 Van Accessible plaques: free\n" : "") +
+      "- Repeat client discount (5%): -" + fmt(d) + "\n" +
+      "Total: " + fmt(total) + "\nDeposit (50%): " + fmt(total / 2) +
+      "\n\nACCEPTANCE\nI accept the option selected, the pricing shown, and the terms of proposal RP-PRO-26-036.\n" +
+      "Signature: /s/ " + sig + "\nPrinted name: " + sname + (stitle ? "\nTitle: " + stitle : "") + (po ? "\nPO number: " + po : "") +
+      "\nClient: Integris Health\nSigned electronically: " + when;
+    ["mail", "copy", "print"].forEach(function (id) { $(id).classList.toggle("off", !signed); $(id).setAttribute("aria-disabled", String(!signed)); });
+    $("mail").href = "mailto:Todd@remarkapave.com?subject=" + encodeURIComponent("Signed: Integris sign replacement, RP-PRO-26-036 (" + t.name + ")") + "&body=" + encodeURIComponent(text);
+    $("copy").dataset.text = text;
+  }
+
+  document.querySelectorAll("input").forEach(function (el) { el.addEventListener("change", calc); el.addEventListener("input", calc); });
+  $("copy").addEventListener("click", function () {
+    var t = this.dataset.text;
+    try {
+      navigator.clipboard.writeText(t).then(function () { $("status").textContent = "Copied. Paste it into an email to Todd."; },
+        function () { $("status").textContent = "Copy didn't work here. Email Todd@remarkapave.com instead."; });
+    } catch (e) { $("status").textContent = "Copy didn't work here. Email Todd@remarkapave.com instead."; }
+  });
+  $("print").addEventListener("click", function () { window.print(); });
+  calc();
+})();
+</script>
+</body>
+</html>
