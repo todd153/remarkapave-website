@@ -155,7 +155,7 @@ export function personNode() {
     email: site.email.toLowerCase(),
     telephone: '+1-580-304-7225',
     description:
-      'Todd is the owner-operator of RemarkaPave LLC. He personally runs every striping, crack filling, sealcoating, pressure washing and pothole repair job from start to finish, and is on site directing the work on larger jobs like mill and pave or concrete.',
+      'Todd is the owner-operator of RemarkaPave LLC. He walks and prices every lot himself, writes every quote, and runs the striping, crack filling, sealcoating, pressure washing and pothole repair work.',
     knowsAbout: [
       'Parking lot line striping layout',
       'ADA accessible parking compliance',

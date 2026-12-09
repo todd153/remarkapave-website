@@ -40,7 +40,7 @@ export const trustSignals = [
   'Licensed & Insured',
   'Free Estimates',
   'Written Materials & Labor Quotes',
-  'Owner On Every Job',
+  'Owner-Run',
 ];
 
 export const serviceAreas = {
