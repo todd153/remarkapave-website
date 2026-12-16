@@ -10,6 +10,9 @@ export const site = {
   phoneHref: 'tel:+15803047225',
   smsHref: 'sms:+15803047225',
   email: 'Todd@remarkapave.com',
+  // Web3Forms access key for the quote form. Web3Forms designs this key to sit
+  // in public page code; it only lets a form send mail to Todd's inbox.
+  web3formsKey: 'WEB3FORMS_KEY_PENDING',
   city: 'Ponca City',
   state: 'OK',
   zip: '74604',

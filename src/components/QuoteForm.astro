@@ -1,8 +1,8 @@
 ---
-// Quote form. Sends straight from the visitor's browser to FormSubmit, which
-// emails Todd. (The old server-side relay in worker/index.js was being turned
-// away by FormSubmit, so leads never arrived.) Spam protection: FormSubmit's
-// _honey field plus a minimum fill time.
+// Quote form. Sends straight from the visitor's browser to Web3Forms, which
+// emails Todd. (FormSubmit, the old service, stopped answering in 2026, so
+// leads never arrived.) Spam protection: Web3Forms' botcheck honeypot plus a
+// minimum fill time.
 import { site, serviceAreas } from '../data/site.js';
 const {
   heading = 'Get a Free Quote',
@@ -11,7 +11,7 @@ const {
   isCarePlan = false
 } = Astro.props;
 const townOptions = [...serviceAreas.home, ...serviceAreas.growth, 'Other'];
-const formsubmitAction = `https://formsubmit.co/${site.email}`;
+const formAction = 'https://api.web3forms.com/submit';
 const serviceOptions = [
   ['Line Striping', 'Line striping'],
   ['ADA & Fire Lane Markings', 'ADA & fire lane markings'],
@@ -36,23 +36,23 @@ const heardOptions = ['Google search', 'Google Maps', 'Facebook or Instagram', '
 <form
   class="quote-form"
   method="POST"
-  action={formsubmitAction}
+  action={formAction}
   data-quote-form
   data-care-plan={isCarePlan ? 'true' : 'false'}
 >
   <h3>{heading}</h3>
   <p class="sub">{subheading}</p>
 
-  <input type="hidden" name="_subject" value={isCarePlan ? 'New CARE PLAN inquiry — remarkapave.com' : 'New quote request — remarkapave.com'} />
-  <input type="hidden" name="_template" value="table" />
-  <input type="hidden" name="_captcha" value="false" />
-  <input type="hidden" name="_next" value={`${site.url}/thank-you/`} />
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="subject" value={isCarePlan ? 'New CARE PLAN inquiry — remarkapave.com' : 'New quote request — remarkapave.com'} />
+  <input type="hidden" name="from_name" value="remarkapave.com quote form" />
+  <input type="hidden" name="redirect" value={`${site.url}/thank-you/`} />
   <input type="hidden" name="request_type" value={isCarePlan ? 'Care Plan inquiry' : 'One-time quote'} />
   <input type="hidden" name="lead_source_page" value="" data-lead-source />
   <input type="hidden" name="form_loaded_at" value="" data-loaded-at />
   <!-- Honeypot: bots fill it, humans never see it -->
   <div class="hp-field" aria-hidden="true">
-    <label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+    <label>Leave this box unchecked<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
   </div>
 
   <label>Name*
@@ -139,9 +139,9 @@ const heardOptions = ['Google search', 'Google Maps', 'Facebook or Instagram', '
       errorBox.hidden = true;
 
       // Spam: honeypot filled, or submitted within 3s of page load → drop silently.
-      const hp = form.querySelector('input[name="_honey"]');
+      const hp = form.querySelector('input[name="botcheck"]');
       const loaded = Number(form.querySelector('[data-loaded-at]').value || 0);
-      if (hp.value || Date.now() - loaded < 3000) {
+      if (hp.checked || Date.now() - loaded < 3000) {
         location.href = '/thank-you/';
         return;
       }
@@ -161,7 +161,7 @@ const heardOptions = ['Google search', 'Google Maps', 'Facebook or Instagram', '
 
       const data = {};
       new FormData(form).forEach((value, key) => {
-        if (key === '_next' || key === 'form_loaded_at') return;
+        if (key === 'redirect' || key === 'form_loaded_at' || key === 'botcheck') return;
         data[key] = data[key] ? `${data[key]}, ${value}` : value;
       });
 
@@ -169,7 +169,7 @@ const heardOptions = ['Google search', 'Google Maps', 'Facebook or Instagram', '
       const label = button.textContent;
       button.textContent = 'Sending…';
       try {
-        const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        const res = await fetch(form.action, {
           method: 'POST',
           headers: { 'content-type': 'application/json', accept: 'application/json' },
           body: JSON.stringify(data),
