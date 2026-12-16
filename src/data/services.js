@@ -234,13 +234,13 @@ export const services = [
   },
   {
     slug: 'snow-removal',
-    name: 'Commercial Snow Removal',
+    name: 'Commercial Snow Removal (Ponca City)',
     short: 'Snow Removal',
     priceFrom: 'Seasonal contract or per-push — free written quote',
     blurb:
-      'Plowing and ice management for commercial lots — from the crew that already knows where your wheel stops, drains, and ADA aisles are.',
+      'Plowing and ice management for commercial lots inside Ponca City, from the same company that stripes them and knows where the wheel stops, drains and ADA aisles are.',
     answer:
-      'RemarkaPave clears commercial parking lots, drive lanes, fire lanes, and entrances across Ponca City, Kay County, and Bartlesville. Seasonal contracts run on a set trigger depth at a fixed rate you can budget; per-push is billed by the visit. Contract properties get priority in the queue during a storm.',
+      'RemarkaPave clears commercial parking lots, drive lanes, fire lanes and entrances in Ponca City only. Seasonal contracts run on a set trigger depth at a fixed rate you can budget; per-push is billed by the visit. We take a limited number of contract properties so each one gets cleared on time.',
     included: [
       'Parking lot plowing — drive lanes, stalls & fire lanes',
       'Entrance, sidewalk & building-approach clearing',
@@ -250,11 +250,11 @@ export const services = [
       'Seasonal contracts with a defined trigger depth, or per-push',
     ],
     faqs: [
-      { q: 'Do you offer seasonal contracts or per-push?', a: 'Both. A seasonal contract sets a trigger depth — commonly two inches — and we show up automatically whenever it is met, at a fixed rate you can budget. Per-push is billed by the visit and suits properties that only need clearing for a specific event or occupancy. Contract customers get priority in the queue.' },
-      { q: 'Will plowing damage my striping or wheel stops?', a: 'It is a real risk, and the main reason to use a contractor who knows the lot. Blades catch wheel stops, scrape paint, and chip curbs. Because we lay out and stripe these lots, we know where the wheel stops, ADA aisles, drains, and patched areas are before the first pass — and anything that does get scuffed gets corrected at the spring re-stripe instead of becoming a separate repair bill.' },
-      { q: 'How fast do you respond after a storm?', a: 'Contract properties are on a route and get cleared in priority order, usually before opening hours. Per-push calls are scheduled after contract routes finish. In a major Oklahoma ice event every contractor in the state is oversubscribed — which is the honest argument for having a contract rather than a phone number.' },
-      { q: 'Do you handle ice, or just snow?', a: 'Both. Pre-treating ahead of a forecast storm keeps ice from bonding to the pavement and makes clearing faster. Post-storm de-icing handles refreeze on shaded approaches and north-facing entrances — which is where most slip-and-fall exposure actually sits.' },
-      { q: 'Where do you plow?', a: 'Ponca City, Newkirk, Tonkawa, Blackwell, and Bartlesville are the core snow-service area. Tulsa-metro properties are taken case by case depending on route capacity — call and ask before the season starts rather than during a storm.' },
+      { q: 'Do you offer seasonal contracts or per-push?', a: 'Both. A seasonal contract sets a trigger depth, commonly two inches, and we come out automatically whenever it is met, at a fixed rate you can budget. Per-push is billed by the visit. Contract properties get cleared first.' },
+      { q: 'Will plowing damage my striping or wheel stops?', a: 'It is a real risk. Blades catch wheel stops, scrape paint, and chip curbs. Because we lay out and stripe these lots, we know where the wheel stops, ADA aisles, drains, and patched areas are before the first pass, and anything that does get scuffed gets corrected at the spring re-stripe.' },
+      { q: 'How fast do you respond after a storm?', a: 'Contract properties are cleared first, in route order. Per-push calls are scheduled after contract properties are done. We keep the contract list small so the route can be finished on time.' },
+      { q: 'Do you handle ice, or just snow?', a: 'Both. Pre-treating ahead of a forecast storm keeps ice from bonding to the pavement and makes clearing faster. Post-storm de-icing handles refreeze on shaded approaches and north-facing entrances.' },
+      { q: 'Where do you plow?', a: 'Snow removal is offered inside Ponca City only. Our striping, sealcoating and repair work still covers Kay County, Bartlesville and the Tulsa metro.' },
     ],
   },
   {

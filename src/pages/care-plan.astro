@@ -57,7 +57,7 @@ const plans = [
             <ul>
               {p.items.map((i) => <li>{i}</li>)}
             </ul>
-            <a class={`btn ${p.rec ? 'btn-primary' : 'btn-outline'}`} href="/free-quote/">Get plan pricing</a>
+            <a class={`btn ${p.rec ? 'btn-primary' : 'btn-outline'}`} href="#care-plan-form">Get plan pricing</a>
           </div>
         ))}
       </div>
@@ -88,9 +88,9 @@ const plans = [
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" id="care-plan-form">
     <div class="container" style="max-width:640px;">
-      <QuoteForm heading="Ask about Care Plan pricing" />
+      <QuoteForm heading="Ask about Care Plan pricing" subheading="Pick the plan you're curious about, or let us recommend one. You'll hear back within one business day." isCarePlan={true} />
     </div>
   </section>
   <CtaBand heading="Put your lot on autopilot." sub="Free consult — we'll recommend the right tier for your property, even if it's the cheapest one." />

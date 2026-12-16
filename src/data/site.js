@@ -8,6 +8,7 @@ export const site = {
   url: 'https://remarkapave.com',
   phone: '(580) 304-7225',
   phoneHref: 'tel:+15803047225',
+  smsHref: 'sms:+15803047225',
   email: 'Todd@remarkapave.com',
   city: 'Ponca City',
   state: 'OK',
@@ -15,8 +16,9 @@ export const site = {
   tagline: 'Sharp lines. Clean lots. A property that looks the part.',
   description:
     'Commercial parking lot line striping, sealcoating, crack filling, and pressure washing serving Ponca City, Kay County, the Tulsa metro, and Bartlesville, Oklahoma.',
-  hours: 'Mon–Fri 7:00 AM – 6:00 PM',
-  hoursSchema: 'Mo-Fr 07:00-18:00',
+  hours: 'Mon–Sat 7:00 AM – 7:00 PM',
+  hoursShort: 'Mon–Sat, 7 AM–7 PM',
+  hoursSchema: 'Mo-Sa 07:00-19:00',
   social: {
     facebook: 'https://www.facebook.com/RemarkaPave',
     instagram: 'https://www.instagram.com/remarkapave',
@@ -38,7 +40,7 @@ export const site = {
 
 export const trustSignals = [
   'Licensed & Insured',
-  'Free Estimates',
+  'Free Quote + Lot Assessment',
   'Written Materials & Labor Quotes',
   'Owner On Every Job',
 ];
