@@ -1,7 +1,7 @@
 // ============================================================
 // RemarkaPave — Infrared pothole repair, per-city landing pages.
 //
-// These 14 cities each carry genuinely unique copy — different opening
+// These 16 cities each carry genuinely unique copy — different opening
 // angle, local geography, example context, and FAQ set — so the pages
 // read as real local pages, not a city-name swap. The TECHNICAL FACTS
 // are held constant across every page (they came from verified sources)
@@ -433,6 +433,64 @@ export const potholeCities = [
       { q: 'Does RemarkaPave serve Skiatook?', a: 'Yes — Skiatook is part of our Tulsa-metro service area, covering both the Osage and Tulsa county sides of town.' },
       { q: 'Why do cold-patches fail so fast in my lot?', a: 'Cold mix never bonds to the surrounding asphalt, so seasonal lake traffic works its open edges loose. Infrared fuses the repair to the existing pavement, which removes that weak point.' },
       { q: 'How soon can the lot take traffic again?', a: 'About an hour after compaction, and we schedule around your busy periods.' },
+      { q: 'What if the base has failed, not just the surface?', a: 'Then we quote full-depth repair. Alligator cracking, soft spots, and deep settlement are base failures that infrared cannot fix.' },
+    ],
+  },
+  {
+    slug: 'stillwater-ok',
+    name: 'Stillwater',
+    county: 'Payne County',
+    neighbors: ['Perkins', 'Glencoe'],
+    h1: 'Infrared Pothole Repair in Stillwater, OK',
+    title: 'Infrared Pothole Repair Stillwater OK | RemarkaPave',
+    meta: 'Infrared pothole repair in Stillwater, OK, from campus-area lots to Perkins Road retail. A bonded patch with no cold seam. Free quote: (580) 304-7225.',
+    answer:
+      'RemarkaPave repairs potholes in Stillwater, Oklahoma with infrared asphalt repair — from lots near the Oklahoma State University campus to the retail and industrial corridors along Perkins Road and South Main. Stillwater sits about an hour south of our Ponca City base, and every repair comes with a free written quote. Call (580) 304-7225.',
+    intro:
+      'Stillwater lots take a kind of wear most towns its size never see: game-day surges, constant student turnover, and year-round campus and retail traffic. A pothole near a busy entrance does not stay small for long, and a shovel of cold-patch usually lasts only until the next heavy stretch of traffic pulls it back out.',
+    para:
+      'Infrared repair fixes the hole without leaving a weak edge behind. We heat the existing asphalt in place to about 300°F, rake fresh hot mix into the softened area, and compact old and new together so they cure as one surface. With no cold seam, Payne County’s freeze-thaw cycles have no joint to work water under. The patch is open to traffic in about an hour, so a lot can stay in use between the busy days, and every job is quoted in writing with materials and labor broken out.',
+    included: [
+      'The existing asphalt reheated in place and reused, not dug out and cold-patched',
+      'Fresh hot mix compacted into the softened pavement as one bonded surface',
+      'A seamless edge that heavy traffic and water cannot work loose',
+      'Traffic-ready in about an hour, scheduled around your busiest days',
+    ],
+    infrared:
+      'Infrared is the right repair for surface damage over a sound base: potholes, settled spots, failed seams, and trip hazards at entrances and crosswalks. It does not fix a failed base. Alligator cracking, a soft area that moves under load, or pavement that has settled deep all mean the structure underneath is gone, and reheating the top layer does nothing for that. Those areas need full-depth repair, and we point them out during the walk-through so you are not paying for a patch that will sink again.',
+    faqs: [
+      { q: 'Does RemarkaPave work in Stillwater?', a: 'Yes. Stillwater is part of our service area. We have striped lots in south Stillwater and at Oklahoma State University, and pothole repairs here come with a free written quote.' },
+      { q: 'Why does the same pothole keep coming back?', a: 'Cold-patch sits in the hole without bonding to the pavement around it, so the edges stay open and traffic works it loose. Infrared fuses the repair to the existing asphalt, which removes that weak edge.' },
+      { q: 'Can you work around game days and campus traffic?', a: 'Yes. A repair is drivable about an hour after compaction, and we schedule the work around your busy days and business hours.' },
+      { q: 'What if the base has failed, not just the surface?', a: 'Then we quote full-depth repair. Alligator cracking, soft spots, and deep settlement are base failures that infrared cannot fix.' },
+    ],
+  },
+  {
+    slug: 'tulsa-ok',
+    name: 'Tulsa',
+    county: 'Tulsa County',
+    neighbors: ['Jenks', 'Sand Springs'],
+    h1: 'Infrared Pothole Repair in Tulsa, OK',
+    title: 'Infrared Pothole Repair Tulsa OK | RemarkaPave',
+    meta: 'Infrared pothole repair in Tulsa, OK. The patch bonds to your existing asphalt with no cold seam, drivable in about an hour. Free quote: (580) 304-7225.',
+    answer:
+      'RemarkaPave repairs potholes in Tulsa, Oklahoma with infrared asphalt repair — from retail centers off 71st Street to industrial yards near the Port of Catoosa. Tulsa is the center of our Tulsa-metro service area, and every repair comes with a free written quote. Call (580) 304-7225.',
+    intro:
+      'Tulsa is the biggest lot market in Green Country, and the most competitive one for tenants. A pothole at the entrance of a busy retail center gets driven over all day, and every pass makes it wider. Cold-patch buys a few weeks at best, because it never bonds to the asphalt around it and traffic works it back out.',
+    para:
+      'Infrared repair ends that cycle. We heat the existing asphalt in place to about 300°F, rake fresh hot mix into the softened area, and compact old and new together so they cure as one surface. There is no cold seam at the edge, which is where ordinary patches let water in and start to fail. The repair is open to traffic in about an hour, so a Tulsa lot can stay open while we work, and every job is quoted in writing with materials and labor broken out.',
+    included: [
+      'The existing asphalt reheated in place and reused, not cut out and cold-patched',
+      'Fresh hot mix raked in and compacted with the old pavement as one bonded surface',
+      'A seamless edge with no cold joint for water or traffic to open up',
+      'Traffic-ready in about an hour, scheduled around your business hours',
+    ],
+    infrared:
+      'Infrared is the right repair for surface damage over a sound base: potholes, settled spots, failed seams, and trip hazards at entrances and crosswalks. It is not a fix for a failed base. Alligator cracking, a soft area that moves under load, or pavement that has settled deep all mean the structure underneath is gone, and reheating the top layer does nothing for that. Those areas need full-depth repair, and we point them out in the walk-through and quote the right fix, so you are not paying for a patch that will not last.',
+    faqs: [
+      { q: 'Does RemarkaPave serve Tulsa?', a: 'Yes. Tulsa is part of our regular Tulsa-metro route from our Ponca City base, and every repair comes with a free written quote.' },
+      { q: 'Why does the same pothole keep coming back?', a: 'Cold-patch sits in the hole without bonding to the pavement around it, so the edges stay open and traffic works it loose. Infrared fuses the repair to the existing asphalt, which removes that weak edge.' },
+      { q: 'How long until the lot can take traffic?', a: 'About an hour after the repair is compacted. We schedule around your hours so the lot keeps moving.' },
       { q: 'What if the base has failed, not just the surface?', a: 'Then we quote full-depth repair. Alligator cracking, soft spots, and deep settlement are base failures that infrared cannot fix.' },
     ],
   },

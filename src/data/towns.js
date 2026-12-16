@@ -1,84 +1,86 @@
 // Town × service landing pages, per the Website Kit.
 // URL pattern: /services/{serviceTownSlug}/ — slugs from the Kit's tables.
 // Each town carries unique local color so pages are never clones.
+// lat/lng (town center) picks the 4 closest towns for each page's
+// "Nearby towns we serve" links.
 export const towns = [
   {
-    slug: 'ponca-city-ok', name: 'Ponca City',
+    slug: 'ponca-city-ok', name: 'Ponca City', lat: 36.7070, lng: -97.0856,
     local: 'from the Grand Avenue storefronts downtown to the 14th Street retail corridor',
     intro: 'This is home base — and home to Phillips 66, Oklahoma’s largest refinery, so Ponca City property managers already know what contractor-grade work is supposed to look like.',
   },
   {
-    slug: 'newkirk-ok', name: 'Newkirk',
+    slug: 'newkirk-ok', name: 'Newkirk', lat: 36.8820, lng: -97.0534,
     local: 'from the courthouse square downtown to the farm and commercial properties along US-77',
     intro: 'As the Kay County seat, Newkirk is used to things being held to a standard — the 1926 county courthouse still anchors downtown, and property owners here notice when a lot is maintained the same way.',
   },
   {
-    slug: 'tonkawa-ok', name: 'Tonkawa',
+    slug: 'tonkawa-ok', name: 'Tonkawa', lat: 36.6784, lng: -97.3100,
     local: 'from the Northern Oklahoma College campus to the Tonkawa Casino and Hotel corridor near I-35',
     intro: 'Between the college campus and the casino traffic off the interstate, Tonkawa lots see a steady mix of visitors — a clean, well-marked lot is doing marketing work whether you ask it to or not.',
   },
   {
-    slug: 'blackwell-ok', name: 'Blackwell',
+    slug: 'blackwell-ok', name: 'Blackwell', lat: 36.8045, lng: -97.2828,
     local: 'from the Main Street historic district to the industrial park along US-177 and State Highway 11',
     intro: 'Blackwell’s industrial roots run deep, and property owners here know the difference between a quick patch job and pavement work built to actually hold up.',
   },
   {
-    slug: 'tulsa-ok', name: 'Tulsa',
+    slug: 'tulsa-ok', name: 'Tulsa', lat: 36.1540, lng: -95.9928,
     local: 'from retail centers off 71st Street to industrial yards near the Port of Catoosa',
     intro: 'Tulsa is the biggest lot market in Green Country — and the most competitive for tenants. A sharp lot is table stakes here.',
   },
   {
-    slug: 'broken-arrow-ok', name: 'Broken Arrow',
+    slug: 'broken-arrow-ok', name: 'Broken Arrow', lat: 36.0526, lng: -95.7908,
     local: 'from the Rose District storefronts to the warehouse parks along the Creek Turnpike',
     intro: 'Broken Arrow’s commercial corridors are growing fast, and new construction next door makes a faded lot stand out for the wrong reasons.',
   },
   {
-    slug: 'owasso-ok', name: 'Owasso',
+    slug: 'owasso-ok', name: 'Owasso', lat: 36.2695, lng: -95.8547,
     local: 'from the Smith Farm Marketplace area to the US-169 retail corridor',
     intro: 'Owasso’s retail growth along US-169 means customer expectations are set by brand-new centers — older lots have to keep up.',
   },
   {
-    slug: 'bixby-ok', name: 'Bixby',
+    slug: 'bixby-ok', name: 'Bixby', lat: 35.9420, lng: -95.8833,
     local: 'from Memorial Drive retail to the riverside commercial strips',
     intro: 'Bixby properties trade on curb appeal — a clean, freshly striped lot reads as a well-managed property to every prospective tenant.',
   },
   {
-    slug: 'sand-springs-ok', name: 'Sand Springs',
+    slug: 'sand-springs-ok', name: 'Sand Springs', lat: 36.1398, lng: -96.1089,
     local: 'from the Highway 97 corridor to the industrial sites along the Arkansas River',
     intro: 'Sand Springs mixes heavy industrial traffic with neighborhood retail — pavement here works hard and shows it sooner.',
   },
   {
-    slug: 'claremore-ok', name: 'Claremore',
+    slug: 'claremore-ok', name: 'Claremore', lat: 36.3126, lng: -95.6161,
     local: 'from the Will Rogers Boulevard district to the Route 66 commercial strip',
     intro: 'Claremore’s Route 66 traffic is constant, and lots along the corridor are the first thing visitors judge.',
   },
   {
-    slug: 'bartlesville-ok', name: 'Bartlesville',
+    slug: 'bartlesville-ok', name: 'Bartlesville', lat: 36.7473, lng: -95.9808,
     local: 'from downtown offices near the Price Tower to the US-75 retail corridor',
     intro: 'Bartlesville’s corporate campuses and medical facilities expect contractor-grade work, documentation included.',
   },
   {
-    slug: 'collinsville-ok', name: 'Collinsville',
+    slug: 'collinsville-ok', name: 'Collinsville', lat: 36.3645, lng: -95.8389,
     local: 'from the Main Street business district along US-169 to the newer commercial development near Highway 20',
     intro: 'Collinsville is growing fast north of Tulsa, and new retail and housing nearby mean an older lot has to compete with brand-new pavement next door.',
   },
   {
-    slug: 'skiatook-ok', name: 'Skiatook',
+    slug: 'skiatook-ok', name: 'Skiatook', lat: 36.3684, lng: -96.0014,
     local: 'from the US-75 commercial strip to the retail and marina traffic feeding Skiatook Lake',
     intro: 'Skiatook draws lake traffic on top of everyday local business — a clean, clearly marked lot handles both without confusion.',
   },
   {
-    slug: 'coweta-ok', name: 'Coweta',
+    slug: 'coweta-ok', name: 'Coweta', lat: 35.9518, lng: -95.6508,
     local: 'from the Highway 51 commercial corridor to the growing development along 353rd Avenue',
     intro: 'Coweta’s commercial corridor is expanding fast along Highway 51, and property owners here are investing in pavement that matches the growth.',
   },
   {
-    slug: 'jenks-ok', name: 'Jenks',
+    slug: 'jenks-ok', name: 'Jenks', lat: 36.0229, lng: -95.9683,
     local: 'from the antique shops of downtown Jenks to the shopping and dining along Riverwalk Crossing',
     intro: 'Jenks pulls in shoppers and tourists from across Green Country — a clean, clearly striped lot is part of the impression before they even walk in.',
   },
   {
-    slug: 'stillwater-ok', name: 'Stillwater',
+    slug: 'stillwater-ok', name: 'Stillwater', lat: 36.1156, lng: -97.0584,
     local: 'from the Oklahoma State University campus and the Strip to the retail and industrial corridors along Perkins Road and South Main',
     intro: 'Stillwater runs on Oklahoma State University — game-day surges, constant student turnover, and year-round campus and retail traffic put heavy, visible wear on the lots here. Property owners across Payne County want striping and pavement work that holds up under that use and still reads clean.',
     // Real completed job — renders as proof ONLY on the Stillwater striping page

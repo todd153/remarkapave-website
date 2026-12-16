@@ -285,7 +285,20 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 26px 24px;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--blue); }
+/* A card only lifts on hover when the whole card is a link (.card-link).
+   Plain .card boxes stay still, so they don't look clickable when they
+   aren't. In a .card-link, the title link stretches over the whole card,
+   so a tap on the description or the price pill opens the page too. */
+.card-link { position: relative; cursor: pointer; }
+.card-link:hover,
+.card-link:focus-within { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--blue); }
+.card-link h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.card-link:hover h3 a { color: var(--blue); }
 .card h3 a { color: var(--ink); text-decoration: none; }
 .card h3 a:hover { color: var(--blue); }
 .card .price {

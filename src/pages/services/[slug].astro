@@ -101,7 +101,23 @@ if (type === 'service') {
   body = p;
 }
 
-const otherTowns = type === 'town' ? towns.filter((t) => t.slug !== Astro.props.page.town.slug).slice(0, 4) : [];
+// Nearby towns: the 4 closest by map distance, so a Tulsa page lists
+// Tulsa-metro towns and a Kay County page lists Kay County towns.
+const distanceKm = (a, b) => {
+  const rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+const otherTowns = (() => {
+  if (type !== 'town') return [];
+  const cur = Astro.props.page.town;
+  return towns
+    .filter((t) => t.slug !== cur.slug)
+    .sort((a, b) => distanceKm(cur, a) - distanceKm(cur, b))
+    .slice(0, 4);
+})();
 const mainService = type === 'town' ? services.find((s) => s.slug === Astro.props.page.svc.serviceSlug) : null;
 
 // Nearby pothole-repair towns: prefer same county, then fill from the rest.
