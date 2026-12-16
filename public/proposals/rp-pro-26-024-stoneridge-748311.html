@@ -157,7 +157,7 @@
   <h2 class="sec">Scope of work</h2>
   <p><b>Pothole repair: utility cut (33 ft &times; 5 ft, about 165 sq ft).</b> The old utility trench next to the concrete gutter has settled about 2 inches. A patch that sinks like this means the base under it has failed, so resurfacing alone won't hold. RemarkaPave saw-cuts clean, straight edges around the failed area, removes the old asphalt and soft material, rebuilds the base with 3 inches of compacted aggregate, and paves it with new hot-mix asphalt finished flush with the gutter lip. Completed in one visit.</p>
   <p><b>Crack fill, entire lot.</b> Cracks across the whole lot are cleaned with a wire brush and compressed air, dried, and filled with hot-pour rubberized sealant, then sanded so traffic can drive on them soon after. RemarkaPave measured a sample section of the lot and estimates about 3,300 linear feet of cracks in total. Completed in one visit.</p>
-  <p><b>Gutter perimeter seal (Best).</b> The joint where the asphalt meets the concrete gutter is the most common place for water to get under a parking lot. Best seals that joint around the full 3,150-foot perimeter, not only the sections that have already opened up. Best takes two days on site, so it includes a second mobilization day.</p>
+  <p><b>Gutter perimeter seal (Best).</b> The joint where the asphalt meets the concrete gutter is the most common place for water to get under a parking lot. Best seals that joint around the full 3,150-foot perimeter, not only the sections that have already opened up. Best takes two days on site: day 1 cleans every crack and the gutter joint, and day 2 fills everything with the melter. It includes a second mobilization day.</p>
   <p><b>Crack fill around the pothole repair (Good).</b> If you don't want the whole lot done now, RemarkaPave fills the cracks within 20 feet of the repair during the pothole visit, so water stays out of the new patch's surroundings.</p>
 
   <h2 class="sec no-print">Choose your options</h2>
@@ -228,7 +228,7 @@
     <p><b>Crack melter.</b> The crack melter rental is a separate charge: $625 for the entire-lot visit, or $100 for the smaller melter used for crack fill around the pothole repair.</p>
     <p><b>Base depth.</b> The utility cut price includes up to 3 inches of new base. If soft ground runs deeper than that, additional base is $45 per inch across the patch, and RemarkaPave checks with you before adding it.</p>
     <p><b>Gutter.</b> Repairs to the concrete gutter itself aren't included. If the gutter has settled or cracked, RemarkaPave can price that separately.</p>
-    <p><b>Payment.</b> Net 30 from the completion date. Overdue balances carry a 1.5% monthly late fee. Checks payable to RemarkaPave LLC, 2857 Duane Ave, Ponca City, OK 74604; Zelle or ACH on request.</p>
+    <p><b>Payment.</b> 50% deposit to schedule the work; balance due on completion. Overdue balances carry a 1.5% monthly late fee. Checks payable to RemarkaPave LLC, 2857 Duane Ave, Ponca City, OK 74604; Zelle or ACH on request.</p>
     <p><b>Weather.</b> Asphalt and crack sealant need dry pavement and suitable temperatures. Dates can move for weather, and weather delays don't count against the schedule.</p>
     <p><b>Utility locates.</b> RemarkaPave calls OKIE811 for a utility locate before any excavation.</p>
     <p><b>Changes.</b> Any work outside this scope needs a written change order, signed by both parties, before it starts.</p>
@@ -325,7 +325,7 @@
   const CRACK_WORK = {
     near:["Cracks within 20 feet of the repair","Clean with wire brush and compressed air; dry","Fill with hot-pour rubberized sealant; sand","Done during the pothole visit"],
     better:["Every crack on the lot, about 3,300 linear feet","Clean with wire brush and compressed air; dry","Fill with hot-pour rubberized sealant; sand","One visit"],
-    best:["Every crack on the lot, about 3,300 linear feet","Asphalt-to-gutter joint around the full perimeter, about 3,150 linear feet","Clean, dry, fill with hot-pour sealant; sand","Two days on site, including a second mobilization day"]
+    best:["Every crack on the lot, about 3,300 linear feet","Asphalt-to-gutter joint around the full perimeter, about 3,150 linear feet","Day 1: clean and dry every crack and the gutter joint","Day 2: fill everything with hot-pour sealant; sand","Second mobilization day included"]
   };
   const PHASE = { near:"Crack fill around the repair", better:"Crack fill — entire lot", best:"Crack fill — entire lot + gutter perimeter seal" };
 
@@ -334,7 +334,7 @@
     LINES = [["Pothole repair — "+c+"-inch lift", CUT_WORK, usd(CUT[c].price), CUT[c].price]];
     if(k!=="none"){
       LINES.push([PHASE[k], CRACK_WORK[k], usd(crackPrice(k))+(crackPending(k)?" + $1.50/LF":""), crackPrice(k)]);
-      LINES.push([k==="near"?"Crack melter rental (small)":"Crack melter rental", ["Hot-pour melter for the crack fill"+(k==="best"?" days":" visit")], usd(MELTER[k]), MELTER[k]]);
+      LINES.push([k==="near"?"Crack melter rental (small)":"Crack melter rental", ["Hot-pour melter for the crack fill"+(k==="best"?" day (day 2)":" visit")], usd(MELTER[k]), MELTER[k]]);
     }
     TOTAL = LINES.reduce((a,r)=>a+r[3],0); PENDING = crackPending(k);
     const tb = document.getElementById("lines"); tb.innerHTML = "";
