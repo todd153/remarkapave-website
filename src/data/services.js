@@ -261,11 +261,11 @@ export const services = [
     slug: 'remarkareport',
     name: 'The RemarkaReport™ — Pavement Assessment',
     short: 'RemarkaReport™',
-    priceFrom: 'Free with any estimate',
+    priceFrom: 'Included free with every quote',
     blurb:
       'Our branded lot walk-through: a straight-shooting written condition report, photo documentation, and a prioritized maintenance plan — so you budget instead of react.',
     answer:
-      'The RemarkaReport™ is RemarkaPave’s pavement assessment: a documented lot walk-through with photos, a plain-English condition report, and a prioritized 1–3 year maintenance plan. It’s free with any estimate for commercial properties in our service area.',
+      'The RemarkaReport™ is RemarkaPave’s pavement assessment: a documented lot walk-through with photos, a plain-English condition report, and a prioritized 1–3 year maintenance plan. It comes free with every quote for commercial properties in our service area.',
     included: [
       'Full lot walk & photo documentation',
       'Stall count + ADA compliance check',
@@ -275,7 +275,7 @@ export const services = [
     ],
     faqs: [
       { q: 'What is a RemarkaReport™?', a: 'A documented pavement assessment: we walk your lot, photograph problem areas, grade the condition in plain English, and hand you a prioritized maintenance plan with budget numbers.' },
-      { q: 'What does it cost?', a: 'It’s free with any estimate. For large multi-property portfolios, ask about standalone assessment pricing.' },
+      { q: 'What does it cost?', a: 'It comes free with every quote. For large multi-property portfolios, ask about standalone assessment pricing.' },
       { q: 'Why get one before bidding work out?', a: 'Because it turns "the lot looks rough" into a numbered plan. You fix the highest-ROI problems first and budget the rest, instead of reacting when something fails.' },
     ],
   },
