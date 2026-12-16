@@ -229,7 +229,7 @@ img { max-width: 100%; height: auto; display: block; }
   position: fixed;
   bottom: 0; left: 0; right: 0;
   z-index: 70;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1.3fr;
 }
 .callbar a {
   text-align: center;
@@ -239,6 +239,7 @@ img { max-width: 100%; height: auto; display: block; }
   font-size: 1rem;
 }
 .callbar .call { background: var(--blue); color: #fff; }
+.callbar .text { background: var(--blue-dark); color: #fff; }
 .callbar .quote { background: var(--yellow); color: var(--ink); }
 @media (max-width: 760px) {
   .callbar { display: grid; }
@@ -497,6 +498,10 @@ img { max-width: 100%; height: auto; display: block; }
   text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 6px 40px rgba(0,0,0,0.7);
 }
 .hero-overlay .sub { margin-top: 14px; color: rgba(255,255,255,0.85); font-size: clamp(1rem, 1.7vw, 1.3rem); font-weight: 500; }
+.hero-overlay .what { margin: 12px auto 0; max-width: 640px; color: #fff; font-size: clamp(0.98rem, 1.4vw, 1.12rem); line-height: 1.5; }
+.proof-strip { padding: 26px 0 30px; border-top: 1px solid var(--line); background: var(--bg-alt); }
+.proof-strip ul { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 8px; }
+.proof-strip li { color: var(--body); }
 .hero-ctas { margin-top: 26px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- chatbot ---------- */
@@ -631,3 +636,5 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .area-tags a:hover { border-color: var(--blue); color: var(--blue); }
 .note { font-size: 0.86rem; color: var(--body); }
+.top-ctas { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+.top-ctas .btn { padding: 10px 16px; font-size: 0.95rem; }

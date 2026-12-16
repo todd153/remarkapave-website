@@ -20,7 +20,7 @@ async function handleQuote(request, env, origin) {
   // Spam gate 1: honeypot + minimum fill time. These ran client-side before;
   // enforcing them here catches bots that POST without running JS.
   const loadedAt = Number(f('form_loaded_at'));
-  if (f('company_website') || !loadedAt || Date.now() - loadedAt < 3000) {
+  if (f('company_website') || f('_honey') || !loadedAt || Date.now() - loadedAt < 3000) {
     return Response.redirect(origin + '/thank-you/', 302); // silent drop
   }
 
@@ -48,6 +48,9 @@ async function handleQuote(request, env, origin) {
     phone: f('phone'),
     email: f('email'),
     town: f('town'),
+    request_type: f('request_type'),
+    quote_preference: f('quote_preference'),
+    care_plan_tier: f('care_plan_tier'),
     services: form.getAll('services').join(', '),
     lot_size: f('lot_size'),
     message: f('message'),

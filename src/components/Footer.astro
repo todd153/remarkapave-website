@@ -28,7 +28,8 @@ import { services } from '../data/services.js';
     <div>
       <h3>Contact</h3>
       <ul>
-        <li><a href={site.phoneHref} data-track="call">{site.phone}</a></li>
+        <li><a href={site.phoneHref} data-track="call">Call {site.phone}</a></li>
+        <li><a href={site.smsHref} data-track="text">Text {site.phone}</a></li>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         <li>{site.city}, {site.state} {site.zip}</li>
         <li>{site.hours}</li>
@@ -44,6 +45,6 @@ import { services } from '../data/services.js';
   <div class="footer-legal">
     © {new Date().getFullYear()} {site.name}. All rights reserved. ·
     <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> ·
-    Licensed &amp; Insured · Free Estimates
+    Licensed &amp; Insured · Free Quotes
   </div>
 </footer>

@@ -8,7 +8,7 @@ const byslug = Object.fromEntries(services.map((s) => [s.slug, s]));
 const megaColumns = [
   {
     heading: 'Striping & Markings',
-    slugs: ['parking-lot-striping', 'ada-fire-lane-compliance', 'stencils-markings'],
+    slugs: ['parking-lot-striping', 'ada-fire-lane-compliance', 'curb-painting', 'stencils-markings'],
   },
   {
     heading: 'Surface & Repair',
@@ -16,7 +16,7 @@ const megaColumns = [
   },
   {
     heading: 'Cleaning & Upkeep',
-    slugs: ['pressure-washing', 'parking-lot-sweeping', 'oil-stain-removal'],
+    slugs: ['pressure-washing', 'parking-lot-sweeping', 'parking-lot-porter-service', 'oil-stain-removal', 'snow-removal'],
   },
 ];
 const featured = byslug['remarkareport'];
@@ -47,7 +47,7 @@ const featured = byslug['remarkareport'];
           {featured && (
             <div class="mega-featured">
               <h5>The RemarkaReport™</h5>
-              <p>Free pavement assessment with any estimate — a plain-English condition report and a prioritized maintenance plan.</p>
+              <p>Free lot assessment included with every quote — a plain-English condition report and a prioritized maintenance plan.</p>
               <a href={`/services/${featured.slug}/`} class="btn btn-quote">Learn more →</a>
               <a href="/services/" class="mega-all">View all services →</a>
             </div>

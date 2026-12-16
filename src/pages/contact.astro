@@ -16,7 +16,7 @@ const trail = [
 ];
 const title = 'Contact RemarkaPave | Ponca City & Tulsa Metro OK';
 const description =
-  'Reach RemarkaPave: (580) 304-7225, Todd@remarkapave.com. Serving Ponca City, Kay County, the Tulsa metro & Bartlesville. Mon–Fri 7–6. Free estimates.';
+  'Reach RemarkaPave: (580) 304-7225, Todd@remarkapave.com. Serving Ponca City, Kay County, the Tulsa metro & Bartlesville. Mon–Sat 7–7. Free quotes.';
 ---
 
 <Base {title} {description} schema={[breadcrumbSchema(trail)]}>
@@ -30,7 +30,8 @@ const description =
           Owner-operated means the person who answers is the person who shows up.
         </p>
         <ul style="list-style:none; margin-top:26px; line-height:2.4; font-size:1.05rem;">
-          <li><strong>Phone:</strong> <a href={site.phoneHref} data-track="call">{site.phone}</a></li>
+          <li><strong>Call:</strong> <a href={site.phoneHref} data-track="call">{site.phone}</a></li>
+          <li><strong>Text:</strong> <a href={site.smsHref} data-track="text">{site.phone}</a> (photos welcome)</li>
           <li><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><strong>Hours:</strong> {site.hours}</li>
           <li><strong>Base:</strong> {site.city}, {site.state} {site.zip} (service-area business)</li>

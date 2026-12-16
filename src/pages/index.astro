@@ -16,8 +16,8 @@ const homeFaqs = [
   { q: 'What areas does RemarkaPave serve?', a: 'We’re based in Ponca City and serve Kay County (Newkirk, Tonkawa, Blackwell), the Tulsa metro (Tulsa, Broken Arrow, Owasso, Bixby, Jenks, Sand Springs, Claremore), and Bartlesville, Oklahoma.' },
   { q: 'How often should I sealcoat my lot in Oklahoma?', a: 'Every 2–3 years. Oklahoma sun and freeze-thaw cycles dry asphalt out; regular sealcoating costs pennies per square foot compared to repaving.' },
   { q: 'Can I supply my own materials?', a: 'Yes, and we will apply them — but we can only warrant work done with our own commercial-grade product. Box-store sealer and paint are thinner and do not hold up the same way, and we cannot stand behind how long they last. If you want the warranty, we bring the material.' },
-  { q: 'Is RemarkaPave licensed and insured?', a: 'Yes — RemarkaPave LLC is licensed and insured, gives free estimates, and provides a written materials-and-labor breakdown on every job.' },
-  { q: 'What is a RemarkaReport™?', a: 'Our branded pavement assessment: a documented lot walk with photos, plain-English condition grades, and a prioritized 1–3 year maintenance plan. Free with any estimate.' },
+  { q: 'Is RemarkaPave licensed and insured?', a: 'Yes — RemarkaPave LLC is licensed and insured, gives free quotes, and provides a written materials-and-labor breakdown on every job.' },
+  { q: 'What is a RemarkaReport™?', a: 'Our branded pavement assessment: a documented lot walk with photos, plain-English condition grades, and a prioritized 1–3 year maintenance plan. It comes free with every quote.' },
 ];
 
 const title = 'Parking Lot Striping Ponca City & Tulsa, OK | RemarkaPave';
@@ -39,9 +39,11 @@ const description =
     <div class="hero-overlay">
       <h1>Your lot is your first impression.</h1>
       <p class="sub">We make it remarkable.</p>
+      <p class="what">Parking lot striping, sealcoating and repair for commercial properties in Ponca City, Kay County, Bartlesville and the Tulsa metro.</p>
       <div class="hero-ctas">
         <a class="btn btn-quote" href="/free-quote/">Get a Free Quote</a>
         <a class="btn btn-ghost-dark" href={site.phoneHref} data-track="call">Call {site.phone}</a>
+        <a class="btn btn-ghost-dark" href={site.smsHref} data-track="text">Text us</a>
       </div>
     </div>
   </section>
@@ -53,6 +55,19 @@ const description =
     </ul>
   </div>
 
+  <!-- ============ PROOF: reviews + big-name work, before the menu ============ -->
+  <Testimonials />
+  <section class="proof-strip" aria-label="Recent work">
+    <div class="container">
+      <span class="kicker">Recent Work</span>
+      <ul>
+        <li><strong>Integris Health, Ponca City:</strong> fire lane and crosswalk restriping at the hospital entrance.</li>
+        <li><strong>Oklahoma State University, Stillwater:</strong> a full parking layout on new concrete.</li>
+      </ul>
+      <a href="/gallery/">See the gallery →</a>
+    </div>
+  </section>
+
   <!-- ============ DIRECT ANSWER (AEO) ============ -->
   <section class="section">
     <div class="container">
@@ -60,7 +75,7 @@ const description =
         <strong>{site.name}</strong> is a commercial pavement maintenance contractor based in
         Ponca City, Oklahoma, serving Kay County, the Tulsa metro, and Bartlesville. We stripe,
         sealcoat, crack-fill, and pressure wash parking lots for property managers, retail
-        centers, HOAs, and business owners — with free estimates and a written
+        centers, HOAs, and business owners — with free quotes and a written
         materials-and-labor breakdown on every job. Call <a href={site.phoneHref} data-track="call">{site.phone}</a>.
       </p>
     </div>
@@ -88,17 +103,16 @@ const description =
   <section class="section">
     <div class="container grid grid-2" style="align-items:center;">
       <div>
-        <span class="kicker">Start Smart</span>
-        <h2>The RemarkaReport™</h2>
+        <span class="kicker">Included With Every Quote</span>
+        <h2>Your free quote comes with a RemarkaReport™</h2>
         <p class="lede" style="margin-top:14px;">
-          Before you spend a dollar on your lot, know exactly where it stands. We walk the
-          property, photograph every problem area, grade the condition in plain English, and
-          hand you a prioritized 1–3 year maintenance plan — so you budget instead of react.
+          When we come out to quote your lot, we also walk the whole property, photograph every
+          problem area, grade the condition in plain English, and hand you a prioritized 1–3 year
+          maintenance plan. One visit, one request, no charge.
         </p>
-        <p style="margin-top:16px;"><strong>Free with any estimate.</strong></p>
         <div style="margin-top:20px; display:flex; gap:14px; flex-wrap:wrap;">
-          <a class="btn btn-primary" href="/services/remarkareport/">How it works</a>
-          <a class="btn btn-outline" href="/free-quote/">Book my RemarkaReport</a>
+          <a class="btn btn-primary" href="/free-quote/">Get my free quote</a>
+          <a class="btn btn-outline" href="/services/remarkareport/">What's in the report</a>
         </div>
       </div>
       <div class="card" style="border-left:5px solid var(--yellow);">
@@ -135,7 +149,6 @@ const description =
     </div>
   </section>
 
-  <Testimonials />
 
   <!-- ============ SERVICE AREA ============ -->
   <section class="section" id="area">
@@ -166,14 +179,14 @@ const description =
   <section class="section" id="quote-form">
     <div class="container grid grid-2" style="align-items:start;">
       <div>
-        <span class="kicker">Free Estimate</span>
+        <span class="kicker">Free Quote</span>
         <h2>Tell us about your lot</h2>
         <p class="lede" style="margin-top:14px;">
           A rough guess on size is fine. You'll hear back within one business day with a
           written breakdown — materials and labor, no mystery numbers.
         </p>
         <ul style="margin:20px 0 0 18px; line-height:2.1;">
-          <li>Free, no-obligation estimates</li>
+          <li>Free, no-obligation quote with a RemarkaReport™ lot assessment</li>
           <li>Written materials &amp; labor breakdown</li>
           <li>Scheduled around your business hours</li>
         </ul>
