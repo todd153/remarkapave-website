@@ -32,7 +32,7 @@ const description =
       </p>
       <div class="grid grid-3" style="margin-top:34px;">
         {services.map((s) => (
-          <article class="card">
+          <article class="card card-link">
             <h3><a href={`/services/${s.slug}/`}>{s.name}</a></h3>
             <p style="margin-top:8px; font-size:0.95rem;">{s.blurb}</p>
             <span class="price">{s.priceFrom}</span>

@@ -3,7 +3,12 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { site, serviceAreas } from '../data/site.js';
+import { towns } from '../data/towns.js';
 import { breadcrumbSchema } from '../utils/schema.js';
+
+// Each service-area chip links to that town's striping page, the same as
+// the town chips on the home page. A town with no page stays plain text.
+const townSlugByName = new Map(towns.map((t) => [t.name, t.slug]));
 
 const trail = [
   { name: 'Home', href: '/' },
@@ -33,7 +38,11 @@ const description =
 
         <h2 style="margin-top:40px; font-size:1.4rem;">Service area</h2>
         <div class="area-tags" style="margin-top:16px;">
-          {[...serviceAreas.home, ...serviceAreas.growth].map((c) => <span>{c}</span>)}
+          {[...serviceAreas.home, ...serviceAreas.growth].map((c) =>
+            townSlugByName.has(c)
+              ? <a href={`/services/parking-lot-striping-${townSlugByName.get(c)}/`}>{c}</a>
+              : <span>{c}</span>
+          )}
         </div>
         <p class="note" style="margin-top:14px;">
           On the edge of the map? Call anyway — routes change with the season.

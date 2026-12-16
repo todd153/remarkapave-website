@@ -1,18 +1,26 @@
 ---
 import { reviews, site } from '../data/site.js';
 const real = reviews.filter((r) => r.real);
+
+// The note under the reviews names every source actually shown, so a
+// Facebook review never sits under a "from Google" label.
+const sourceName = (s) => (s === 'facebook' ? 'Facebook' : 'Google');
+const sources = [...new Set(real.map((r) => sourceName(r.source)))];
+const sourceList = sources.join(' and ');
+
+// No star graphics or "5 out of 5" text here: Todd decided the site
+// carries no hardcoded star-rating claim. The reviews' own words stay.
 ---
 <section class="section alt" id="reviews">
   <div class="container">
     <span class="kicker">What Customers Say</span>
     <h2>Straight from Our Customers</h2>
     {real.length > 0 ? (
-      <div class=”grid grid-3” style=”margin-top:28px;”>
+      <div class="grid grid-3" style="margin-top:28px;">
         {real.map((r) => (
-          <div class=”review-card”>
-            <div class=”stars” aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</div>
-            <blockquote>”{r.text}”</blockquote>
-            <cite>— {r.author}, {r.source === 'facebook' ? 'Facebook' : 'Google'} review</cite>
+          <div class="review-card">
+            <blockquote>“{r.text}”</blockquote>
+            <cite>— {r.author}, {sourceName(r.source)} review</cite>
           </div>
         ))}
       </div>
@@ -24,7 +32,7 @@ const real = reviews.filter((r) => r.real);
       </p>
     )}
     <p class="note" style="margin-top:22px;">
-      Reviews shown verbatim from Google. <a href={site.social.facebook} rel="noopener" target="_blank">See more on Facebook →</a>
+      {real.length > 0 && <>Reviews shown word for word from {sourceList}. </>}<a href={site.social.facebook} rel="noopener" target="_blank">See more on Facebook →</a>
     </p>
   </div>
 </section>
