@@ -638,3 +638,6 @@ img { max-width: 100%; height: auto; display: block; }
 .note { font-size: 0.86rem; color: var(--body); }
 .top-ctas { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
 .top-ctas .btn { padding: 10px 16px; font-size: 0.95rem; }
+.group-links { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+.group-links a { font-weight: 600; }
+.group-links a::after { content: ' →'; }

@@ -93,13 +93,8 @@ const heardOptions = ['Google search', 'Google Maps', 'Facebook or Instagram', '
     </fieldset>
   )}
 
-  {!compact && (
-    <label>Approximate lot size
-      <input type="text" name="lot_size" placeholder="Rough guess is fine, for example 50 stalls or 20,000 sq ft" />
-    </label>
-  )}
   <label>Message / details
-    <textarea name="message" rows={compact ? 3 : 4} placeholder="Timeline, property address, anything else"></textarea>
+    <textarea name="message" rows={compact ? 3 : 4} placeholder="Property address, timeline, anything else we should know"></textarea>
   </label>
   <p class="form-fine">Have photos of the lot? Text them to <a href={site.smsHref} data-track="text">{site.phone}</a>.</p>
   {!compact && (
@@ -157,7 +152,6 @@ const heardOptions = ['Google search', 'Google Maps', 'Facebook or Instagram', '
       // The thank-you page reads these to show the right next step.
       localStorage.setItem('quote_preference', quotePref ? quotePref.value : '');
       localStorage.setItem('quote_services', [...form.querySelectorAll('[data-required-choice]:checked')].map((c) => c.value).join(', '));
-      localStorage.setItem('quote_lotsize', form.querySelector('input[name="lot_size"]')?.value || 'Not specified');
 
       const data = {};
       new FormData(form).forEach((value, key) => {
