@@ -284,4 +284,4 @@ export const services = [
 export const coreServices = services.slice(0, 4); // striping, sealcoating, crack filling, pressure washing
 export const jobMinimum = 600;
 export const priceDisclaimer =
-  'Every job gets a free written quote with materials and labor broken out. Job minimum: $600 — small services bundle into a visit so nothing goes to waste.';
+  'Every job gets a free written quote with materials and labor broken out. Job minimum: $500 — small services bundle into a visit so nothing goes to waste.';
