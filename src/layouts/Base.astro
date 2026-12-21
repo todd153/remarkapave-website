@@ -135,8 +135,9 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 
     <!-- Sticky mobile call bar -->
     <nav class="callbar" aria-label="Quick contact">
-      <a class="call" href={site.phoneHref} data-track="call">📞 Call Now</a>
-      <a class="quote" href="/free-quote/">Get a Free Quote</a>
+      <a class="call" href={site.phoneHref} data-track="call">Call</a>
+      <a class="text" href={site.smsHref} data-track="text">Text</a>
+      <a class="quote" href="/free-quote/">Free Quote</a>
     </nav>
 
     <ChatBot />
@@ -144,9 +145,9 @@ const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <!-- Conversion tracking: click-to-call taps fire a GA4 event -->
     <script>
       document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[href^="tel:"]');
+        const a = e.target.closest('a[href^="tel:"], a[href^="sms:"]');
         if (a && typeof window.gtag === 'function') {
-          window.gtag('event', 'phone_call', {
+          window.gtag('event', a.href.startsWith('sms:') ? 'text_message' : 'phone_call', {
             event_category: 'conversion',
             event_label: location.pathname,
           });

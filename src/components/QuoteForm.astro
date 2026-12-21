@@ -1,28 +1,58 @@
 ---
-// The Kit's 7 fields + spam protection (honeypot + time check) + lead-source URL.
+// Quote form. Sends straight from the visitor's browser to Web3Forms, which
+// emails Todd. (FormSubmit, the old service, stopped answering in 2026, so
+// leads never arrived.) Spam protection: Web3Forms' botcheck honeypot plus a
+// minimum fill time.
 import { site, serviceAreas } from '../data/site.js';
 const {
   heading = 'Get a Free Quote',
-  subheading = 'Tell us about your lot — we\'ll get back to you within one business day.',
+  subheading = 'Tell us about your lot. You\'ll hear back within one business day.',
   compact = false,
   isCarePlan = false
 } = Astro.props;
 const townOptions = [...serviceAreas.home, ...serviceAreas.growth, 'Other'];
+const formAction = 'https://api.web3forms.com/submit';
+const serviceOptions = [
+  ['Line Striping', 'Line striping'],
+  ['ADA & Fire Lane Markings', 'ADA & fire lane markings'],
+  ['Curb Painting', 'Curb painting'],
+  ['Sealcoating', 'Sealcoating'],
+  ['Crack Filling', 'Crack filling'],
+  ['Pothole Repair', 'Pothole repair'],
+  ['Pressure Washing', 'Pressure washing'],
+  ['Parking Lot Sweeping', 'Parking lot sweeping'],
+  ['Porter Service', 'Porter service (litter pickup)'],
+  ['Snow Removal (Ponca City)', 'Snow removal (Ponca City only)'],
+  ['Other', 'Other'],
+];
+const carePlanOptions = [
+  ['Essential Care (1 visit/year)', 'Essential Care: 1 visit a year'],
+  ['Protect Care (2 visits/year)', 'Protect Care: 2 visits a year'],
+  ['Total Care (4+ visits/year)', 'Total Care: 4 or more visits a year'],
+  ['Not sure - recommend one', 'Not sure, recommend one for me'],
+];
+const heardOptions = ['Google search', 'Google Maps', 'Facebook or Instagram', 'Referral or word of mouth', 'Saw your work or truck', 'Repeat customer', 'Other'];
 ---
 <form
   class="quote-form"
   method="POST"
-  action={site.formEndpoint}
+  action={formAction}
   data-quote-form
+  data-care-plan={isCarePlan ? 'true' : 'false'}
 >
   <h3>{heading}</h3>
   <p class="sub">{subheading}</p>
 
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="subject" value={isCarePlan ? 'New CARE PLAN inquiry — remarkapave.com' : 'New quote request — remarkapave.com'} />
+  <input type="hidden" name="from_name" value="remarkapave.com quote form" />
+  <input type="hidden" name="redirect" value={`${site.url}/thank-you/`} />
+  <input type="hidden" name="request_type" value={isCarePlan ? 'Care Plan inquiry' : 'One-time quote'} />
   <input type="hidden" name="lead_source_page" value="" data-lead-source />
   <input type="hidden" name="form_loaded_at" value="" data-loaded-at />
   <!-- Honeypot: bots fill it, humans never see it -->
   <div class="hp-field" aria-hidden="true">
-    <label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+    <label>Leave this box unchecked<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
   </div>
 
   <label>Name*
@@ -43,92 +73,113 @@ const townOptions = [...serviceAreas.home, ...serviceAreas.growth, 'Other'];
 
   <fieldset>
     <legend>How would you like your quote?*</legend>
-    <label class="check"><input type="radio" name="quote_preference" value="Call within 2 hours" required /> Call me within 2 hours (Mon–Fri, 7 AM–6 PM)</label>
-    <label class="check"><input type="radio" name="quote_preference" value="Email me a PDF quote" /> Email me a written quote (I'll review it on my own time)</label>
+    <label class="check"><input type="radio" name="quote_preference" value="CALL ME within 2 hours" required /> Call me within 2 hours ({site.hoursShort})</label>
+    <label class="check"><input type="radio" name="quote_preference" value="Email me a written quote" /> Email me a written quote (I'll review it on my own time)</label>
   </fieldset>
 
-  <fieldset>
-    <legend>Service(s) needed*</legend>
-    <label class="check"><input type="checkbox" name="services" value="Line Striping" /> Line striping</label>
-    <label class="check"><input type="checkbox" name="services" value="Sealcoating" /> Sealcoating</label>
-    <label class="check"><input type="checkbox" name="services" value="Crack Filling" /> Crack filling</label>
-    <label class="check"><input type="checkbox" name="services" value="Pressure Washing" /> Pressure washing</label>
-    <label class="check"><input type="checkbox" name="services" value="RemarkaReport Assessment" /> RemarkaReport™ assessment</label>
-    <label class="check"><input type="checkbox" name="services" value="Other" /> Other</label>
-  </fieldset>
-
-  {!compact && (
-    <label>Approximate lot size / sq ft
-      <input type="text" name="lot_size" placeholder="Rough guess is fine — e.g. 50 stalls or 20,000 sq ft" />
-    </label>
-  )}
-  <label>Message / details
-    <textarea name="message" rows={compact ? 3 : 4} placeholder="Timeline, gate codes, photos to follow, anything else…"></textarea>
-  </label>
-  {!compact && (
-    <fieldset class="choice-grid">
-      <legend>How did you hear about us?</legend>
-      <label class="check"><input type="radio" name="heard_from" value="Google" /> Google</label>
-      <label class="check"><input type="radio" name="heard_from" value="Facebook" /> Facebook</label>
-      <label class="check"><input type="radio" name="heard_from" value="Instagram / TikTok" /> Instagram / TikTok</label>
-      <label class="check"><input type="radio" name="heard_from" value="Nextdoor" /> Nextdoor</label>
-      <label class="check"><input type="radio" name="heard_from" value="Angi / HomeAdvisor / Google Maps" /> Angi / HomeAdvisor / Maps</label>
-      <label class="check"><input type="radio" name="heard_from" value="ChatGPT / AI assistant" /> ChatGPT / AI assistant</label>
-      <label class="check"><input type="radio" name="heard_from" value="Siri / Alexa / voice search" /> Siri / Alexa / voice search</label>
-      <label class="check"><input type="radio" name="heard_from" value="Drove by / saw a job" /> Drove by / saw a job</label>
-      <label class="check"><input type="radio" name="heard_from" value="Referral / word of mouth" /> Referral / word of mouth</label>
-      <label class="check"><input type="radio" name="heard_from" value="Yard sign" /> Yard sign</label>
-      <label class="check"><input type="radio" name="heard_from" value="Repeat customer" /> Repeat customer</label>
-      <label class="check"><input type="radio" name="heard_from" value="Other" /> Other</label>
+  {isCarePlan ? (
+    <fieldset>
+      <legend>Which plan are you interested in?*</legend>
+      {carePlanOptions.map(([value, label]) => (
+        <label class="check"><input type="radio" name="care_plan_tier" value={value} data-required-choice /> {label}</label>
+      ))}
+    </fieldset>
+  ) : (
+    <fieldset>
+      <legend>Service(s) needed*</legend>
+      {serviceOptions.map(([value, label]) => (
+        <label class="check"><input type="checkbox" name="services" value={value} data-required-choice /> {label}</label>
+      ))}
     </fieldset>
   )}
 
-  {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>}
-  <button type="submit" class="btn btn-primary">Request My Free Quote</button>
-  <p class="form-fine">Or call us directly: <a href={site.phoneHref} data-track="call">{site.phone}</a></p>
+  <label>Message / details
+    <textarea name="message" rows={compact ? 3 : 4} placeholder="Property address, timeline, anything else we should know"></textarea>
+  </label>
+  <p class="form-fine">Have photos of the lot? Text them to <a href={site.smsHref} data-track="text">{site.phone}</a>.</p>
+  {!compact && (
+    <label>How did you hear about us?
+      <select name="heard_from">
+        <option value="">Choose one (optional)</option>
+        {heardOptions.map((h) => <option value={h}>{h}</option>)}
+      </select>
+    </label>
+  )}
+
+  <p class="form-fine">Every quote includes a free RemarkaReport™ lot assessment.</p>
+  <p class="form-error" role="alert" hidden data-form-hint></p>
+  <button type="submit" class="btn btn-primary">{isCarePlan ? 'Request Care Plan Pricing' : 'Request My Free Quote'}</button>
+  <p class="form-error" role="alert" hidden data-form-error>
+    Your request didn't go through. Call or text <a href={site.phoneHref} data-track="call">{site.phone}</a> and Todd will get you a quote.
+  </p>
+  <p class="form-fine">Or call or text: <a href={site.phoneHref} data-track="call">{site.phone}</a></p>
 </form>
 
-{site.turnstileSiteKey && (
-  <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
-)}
+<style>
+  .form-error { color: #B42318; font-weight: 600; margin-top: 10px; }
+</style>
+
 <script>
   document.querySelectorAll('[data-quote-form]').forEach((form) => {
     form.querySelector('[data-lead-source]').value = location.href;
     form.querySelector('[data-loaded-at]').value = String(Date.now());
+    const hint = form.querySelector('[data-form-hint]');
+    const errorBox = form.querySelector('[data-form-error]');
+    const button = form.querySelector('button[type="submit"]');
+    const isCarePlan = form.dataset.carePlan === 'true';
 
-    form.addEventListener('submit', (e) => {
-      // Spam: honeypot filled, or submitted within 3s of page load → block silently.
-      const hp = form.querySelector('input[name="company_website"]');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hint.hidden = true;
+      errorBox.hidden = true;
+
+      // Spam: honeypot filled, or submitted within 3s of page load → drop silently.
+      const hp = form.querySelector('input[name="botcheck"]');
       const loaded = Number(form.querySelector('[data-loaded-at]').value || 0);
-      if (hp.value || Date.now() - loaded < 3000) {
-        e.preventDefault();
+      if (hp.checked || Date.now() - loaded < 3000) {
+        location.href = '/thank-you/';
         return;
       }
-      // At least one service checked.
-      if (![...form.querySelectorAll('input[name="services"]')].some((c) => c.checked)) {
-        e.preventDefault();
-        alert('Please pick at least one service so we can route your request.');
+      if (![...form.querySelectorAll('[data-required-choice]')].some((c) => c.checked)) {
+        hint.textContent = isCarePlan
+          ? 'Pick a plan, or choose "Not sure" and we\'ll recommend one.'
+          : 'Pick at least one service so we know what you need.';
+        hint.hidden = false;
         return;
       }
-      // Quote preference selected.
-      const quotePref = [...form.querySelectorAll('input[name="quote_preference"]')].find((c) => c.checked);
-      if (!quotePref) {
-        e.preventDefault();
-        alert("Please choose how you'd like your quote.");
-        return;
-      }
-      // Store preference in localStorage BEFORE form submits (so thank-you page can read it)
-      localStorage.setItem('quote_preference', quotePref.value);
-      localStorage.setItem('quote_services', [...form.querySelectorAll('input[name="services"]:checked')].map(c => c.value).join(', '));
-      localStorage.setItem('quote_lotsize', form.querySelector('input[name="lot_size"]')?.value || 'Not specified');
+      const quotePref = form.querySelector('input[name="quote_preference"]:checked');
 
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', {
-          event_category: 'conversion',
-          event_label: location.pathname,
+      // The thank-you page reads these to show the right next step.
+      localStorage.setItem('quote_preference', quotePref ? quotePref.value : '');
+      localStorage.setItem('quote_services', [...form.querySelectorAll('[data-required-choice]:checked')].map((c) => c.value).join(', '));
+
+      const data = {};
+      new FormData(form).forEach((value, key) => {
+        if (key === 'redirect' || key === 'form_loaded_at' || key === 'botcheck') return;
+        data[key] = data[key] ? `${data[key]}, ${value}` : value;
+      });
+
+      button.disabled = true;
+      const label = button.textContent;
+      button.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify(data),
         });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || !(body.success === true || body.success === 'true')) throw new Error(body.message || 'send failed');
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', { event_category: 'conversion', event_label: location.pathname });
+        }
+        location.href = '/thank-you/';
+      } catch (err) {
+        errorBox.hidden = false;
+        button.disabled = false;
+        button.textContent = label;
+        if (typeof window.clarity === 'function') window.clarity('event', 'quote_form_failed');
       }
-      // Let form submit naturally (Worker redirects to /thank-you/)
     });
   });
 </script>

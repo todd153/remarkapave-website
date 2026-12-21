@@ -19,17 +19,17 @@ const description =
   <section class="section" style="padding-top:34px;">
     <div class="container grid grid-2" style="align-items:start;">
       <div>
-        <span class="kicker">Free Estimate</span>
+        <span class="kicker">Free Quote</span>
         <h1>Get your written quote</h1>
         <p class="lede" style="margin-top:16px;">
-          One minute of your time, one business day for our answer — a real written quote with
-          materials and labor broken out, not a number scribbled on a card.
+          One minute of your time, one business day for our answer. Every quote comes with a free
+          RemarkaReport™ lot assessment and a written materials-and-labor breakdown.
         </p>
         <ul style="margin:22px 0 0 18px; line-height:2.2;">
           {trustSignals.map((t) => <li>{t}</li>)}
         </ul>
         <p style="margin-top:24px;">
-          Prefer to talk? <a href={site.phoneHref} data-track="call"><strong>{site.phone}</strong></a> — Mon–Fri 7 AM–6 PM.
+          Prefer to talk? Call or text <a href={site.phoneHref} data-track="call"><strong>{site.phone}</strong></a>, {site.hoursShort}.
         </p>
       </div>
       <QuoteFormBranch onetime={true} />
