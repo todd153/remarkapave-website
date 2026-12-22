@@ -165,8 +165,8 @@
   <div class="choice" id="c-door">
     <div class="ch"><span>1 &middot; Entry door frame</span><span class="yt" id="c-door-amt"></span></div>
     <label class="opt"><input type="radio" name="door" value="better" checked><span class="t"><b>Better: frame repair</b><span class="tag">Recommended</span><small>Replace the rotted bottom of the frame and trim with rot-proof PVC, seal it to the threshold, prime and paint.</small></span><span class="p" data-price="door-better"></span></label>
-    <label class="opt"><input type="radio" name="door" value="best"><span class="t"><b>Best: frame repair + new weatherstrip and door sweep</b><small>Everything in Better, plus new weatherstripping around the door and a new sweep at the bottom to stop drafts and wind-driven rain.</small></span><span class="p" data-price="door-best"></span></label>
-    <p class="note" style="padding:0 12px 10px;">There&rsquo;s no lower option for the door: the bottom of the frame is rotted through, so filling and painting it would fail again the same way the last patch did.</p>
+    <label class="opt"><input type="radio" name="door" value="best"><span class="t"><b>Best: replace the door and frame</b><small>Remove the old door and frame and install a new pre-hung steel door and frame with a new threshold and weatherstripping, finished with rot-proof PVC trim. Your existing lock and deadbolt are moved to the new door.</small></span><span class="p" data-price="door-best"></span></label>
+    <p class="note" style="padding:0 12px 10px;">There&rsquo;s no lower option for the door: the bottom of the frame is rotted through, so filling and painting it would fail again the same way the last patch did. A new door is ordered to fit your opening, so its style may differ slightly from today&rsquo;s door.</p>
   </div>
 
   <div class="choice" id="c-gable">
@@ -241,7 +241,7 @@
   const OPT = {
     door: {
       better:{name:"Entry door frame repair", price:700, work:["Remove the outside trim and cut out the rotted bottom 8 to 12 inches of the frame, checking the wall framing behind it","Splice in rot-proof PVC frame and trim pieces, glued and fastened with stainless screws","Harden and epoxy-fill any soft spots left above the repair; check the door swings and latches correctly","Seal the frame to the threshold so water can't get back in, then prime and paint"]},
-      best:{name:"Entry door frame repair + weatherstrip and sweep", price:840, work:["Everything in the frame repair","New weatherstripping around the door","New door sweep at the bottom of the door"]}
+      best:{name:"Entry door and frame replaced", price:1110, work:["Remove the old door, frame and trim, and check the wall framing in the opening","Install a new pre-hung steel door and frame, set plumb and square, with a new threshold and weatherstripping","Insulate and seal the gaps around the frame, and finish with rot-proof PVC trim","Move your existing lock and deadbolt to the new door, then prime and paint the trim"]}
     },
     gable: {
       good:{name:"Gable overhang underside — seal and paint", price:325, work:["Clean the wood and repair soft spots with hardener and epoxy","Prime and paint the bare wood"]},
