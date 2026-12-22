@@ -130,6 +130,11 @@
     td{padding-top:4px !important; padding-bottom:4px !important;}
     tr{break-inside:avoid;} tr.total{break-before:avoid;}
   }
+  @media print{
+    section.page:first-of-type{page-break-after:auto !important; break-after:auto !important; padding-bottom:0 !important;}
+    section.page + section.page{padding-top:0 !important;}
+  }
+  @media print{ .terms-h{break-before:page; page-break-before:always; margin-top:0 !important;} }
 </style>
 <style>
   .opt .p{text-align:right;}
@@ -194,12 +199,7 @@
     <label class="opt"><input type="radio" name="siding" value="best"><span class="t"><b>Best: whole gable + seal the wall behind it</b><small>Everything in Better, plus while the panels are off: check the wall wrap behind them and seal any tears, gaps or nail holes with flashing tape, so any water that gets past the siding can&rsquo;t reach the wall.</small></span><span class="p" data-price="siding-best"></span></label>
   </div>
 
-  <h2 class="sec">Pricing</h2>
-  <table>
-    <thead><tr><th style="width:26%">Phase</th><th>Work included</th><th class="r" style="width:18%">Price</th></tr></thead>
-    <tbody id="lines"></tbody>
-  </table>
-  <div class="callout">Prices include all materials, tools, travel, setup, cleanup and haul-off.</div>
+
 
   <div class="actions" id="to-sign">
     <button class="primary" onclick="goSign()">Continue to sign &rarr;</button>
@@ -209,7 +209,14 @@
 
 <!-- ================= PAGE 2 ================= -->
 <section class="page">
-  <h2 class="sec" style="margin-top:0;">Terms</h2>
+  <h2 class="sec" style="margin-top:0;">Pricing</h2>
+  <table>
+    <thead><tr><th style="width:26%">Phase</th><th>Work included</th><th class="r" style="width:18%">Price</th></tr></thead>
+    <tbody id="lines"></tbody>
+  </table>
+  <div class="callout">Prices include all materials, tools, travel, setup, cleanup and haul-off.</div>
+
+  <h2 class="sec terms-h">Terms</h2>
   <div class="terms">
     <p><b>Payment.</b> 50% deposit (<span id="t-dep"></span>) before work begins. Balance (<span id="t-bal"></span>) due upon completion.</p>
     <p><b>Hidden damage.</b> If rot runs deeper than what&rsquo;s visible today (for example into the wall framing behind the door frame), or a siding panel cracks when it&rsquo;s removed, that item stops. You get photos and a written change order with the price, and nothing extra is done or billed without your approval. Faded vinyl may not match new panels exactly.</p>
