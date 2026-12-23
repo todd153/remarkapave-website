@@ -170,7 +170,7 @@
   <h2 class="sec">Scope of work</h2>
   <p>The door frame has rotted from water soaking up into it from the threshold. The two gable problems come from how the siding was installed: the underside of the overhang was left as bare wood, and the gable panels were nailed too tight or not secured at the top. Neither is a leak today, but both are a risk: left alone, they let weather reach the wood and the wall behind the siding. Each repair fixes the cause and closes that path. Every area is photographed and checked for rot before anything is cut out.</p>
   <ul>
-    <li><b>Door frame:</b> the bottom of the hinge-side frame and its outside trim are rotted where they sit on the threshold, and an earlier patch has failed. Filler can&rsquo;t hold here, because water soaks up into the wood from the threshold.</li>
+    <li><b>Door frame:</b> the bottom couple of inches of the hinge-side frame and its outside trim are rotted where they sit on the threshold, and an earlier patch has failed. The rot is cut out down to solid wood and rebuilt with two-part epoxy, which doesn&rsquo;t soak up water the way regular wood filler does.</li>
     <li><b>Gable overhang:</b> the underside was left as bare, unpainted wood when the siding went on. It&rsquo;s weathering, and over time rain running off the siding above will rot it.</li>
     <li><b>Gable siding:</b> the top rows have pulled loose, and the rows below are wavy because they were nailed too tight to move with the heat. Loose panels can also let wind-driven rain get behind them.</li>
   </ul>
@@ -180,9 +180,9 @@
 
   <div class="choice" id="c-door">
     <div class="ch"><span>1 &middot; Entry door frame</span><span class="yt" id="c-door-amt"></span></div>
-    <label class="opt"><input type="radio" name="door" value="better" checked><span class="t"><b>Better: frame repair</b><span class="tag">Recommended</span><small>Replace the rotted bottom of the frame and trim with rot-proof PVC, seal it to the threshold, prime and paint.</small></span><span class="p" data-price="door-better"></span></label>
+    <label class="opt"><input type="radio" name="door" value="better" checked><span class="t"><b>Better: cut out the rot and rebuild with epoxy</b><span class="tag">Recommended</span><small>Cut the rotted wood out of the bottom of the frame and trim down to solid wood, harden it, rebuild it with two-part epoxy shaped to match, then seal it to the threshold, prime and paint.</small></span><span class="p" data-price="door-better"></span></label>
     <label class="opt"><input type="radio" name="door" value="best"><span class="t"><b>Best: replace the door and frame</b><small>Remove the old door and frame and install a new pre-hung steel door and frame with a new threshold and weatherstripping, finished with rot-proof PVC trim. Your existing lock and deadbolt are moved to the new door.</small></span><span class="p" data-price="door-best"></span></label>
-    <p class="note" style="padding:0 12px 10px;">There&rsquo;s no lower option for the door: the bottom of the frame is rotted through, so filling and painting it would fail again the same way the last patch did. A new door is ordered to fit your opening, so its style may differ slightly from today&rsquo;s door.</p>
+    <p class="note" style="padding:0 12px 10px;">Every option removes the rotted wood first. Painting over rot would trap the moisture in and the last patch failed that way. A new door is ordered to fit your opening, so its style may differ slightly from today&rsquo;s door.</p>
   </div>
 
   <div class="choice" id="c-gable">
@@ -258,7 +258,7 @@
   const TITLE = "Evan Compala — Door Frame, Gable Overhang & Siding Repair";
   const OPT = {
     door: {
-      better:{name:"Entry door frame repair", price:735, work:["Remove the outside trim and cut out the rotted bottom 8 to 12 inches of the frame, checking the wall framing behind it","Splice in rot-proof PVC frame and trim pieces, glued and fastened with stainless screws","Harden and epoxy-fill any soft spots left above the repair; check the door swings and latches correctly","Seal the frame to the threshold so water can't get back in, then prime and paint"]},
+      better:{name:"Entry door frame rot repair", price:565, work:["Cut the rotted wood out of the bottom couple of inches of the frame and trim, down to solid wood, and check the wall framing behind it","Treat the wood with hardener, then rebuild it with two-part epoxy, shaped and sanded to match","Seal the frame to the threshold so water can't get back in","Prime and paint to match"]},
       best:{name:"Entry door and frame replaced", price:1350, work:["Remove the old door, frame and trim, and check the wall framing in the opening","Install a new pre-hung steel door and frame, set plumb and square, with a new threshold and weatherstripping","Insulate and seal the gaps around the frame, and finish with rot-proof PVC trim","Move your existing lock and deadbolt to the new door, then prime and paint the trim"]}
     },
     gable: {
