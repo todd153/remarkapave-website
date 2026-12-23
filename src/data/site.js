@@ -19,9 +19,9 @@ export const site = {
   tagline: 'Sharp lines. Clean lots. A property that looks the part.',
   description:
     'Commercial parking lot line striping, sealcoating, crack filling, and pressure washing serving Ponca City, Kay County, the Tulsa metro, and Bartlesville, Oklahoma.',
-  hours: 'Mon–Sat 7:00 AM – 7:00 PM',
-  hoursShort: 'Mon–Sat, 7 AM–7 PM',
-  hoursSchema: 'Mo-Sa 07:00-19:00',
+  hours: 'Mon–Sun 6:00 AM – 10:00 PM',
+  hoursShort: 'Mon–Sun, 6 AM–10 PM',
+  hoursSchema: 'Mo-Su 06:00-22:00',
   social: {
     facebook: 'https://www.facebook.com/RemarkaPave',
     instagram: 'https://www.instagram.com/remarkapave',
