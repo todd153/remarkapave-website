@@ -85,6 +85,12 @@ button, .btn { font: inherit; font-weight: 700; border-radius: 8px; padding: 10p
 footer { margin-top: 28px; font-size: 14px; color: var(--grey); max-width: 72ch; }
 footer ul { padding-left: 18px; }
 @media print { .actions button, .actions .btn, #status { display: none; } aside.sum { position: static; } }
+.opt.sq input { border-radius: 4px; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.quick button { flex: 1 1 200px; font-size: 15px; }
+.lot { font-family: var(--display); font-size: 15px; margin: 18px 0 2px; }
+.lot:first-child { margin-top: 0; }
+.empty { padding: 12px 16px; font-size: 15px; color: var(--grey); }
 </style>
 </head>
 <body>
@@ -97,57 +103,68 @@ footer ul { padding-left: 18px; }
   <p class="sub">Campus sign replacement: Integris Health Ponca City</p>
   <div class="meta">
     <div><div class="lbl">Prepared for</div>Jennifer Morrison<br>Facilities Management, Integris Health<br>Ponca City, OK</div>
-    <div><div class="lbl">Details</div>Proposal RP-PRO-26-036<br>December 7, 2026 · Valid 30 days<br>RemarkaPave LLC — Ponca City, OK</div>
+    <div><div class="lbl">Details</div>Proposal RP-PRO-26-036<br>December 22, 2026 · Valid 30 days<br>RemarkaPave LLC — Ponca City, OK</div>
   </div>
-  <p class="lead">RemarkaPave replaces 35 faded and damaged signs across the campus, including 4 new accessible-parking signs for the MOB lot. Pick an option and your price updates. When you're ready, sign at the bottom and send your selection to Todd.</p>
+  <p class="lead">RemarkaPave replaces 62 faded, damaged, and missing signs across the campus, sets 9 new posts in concrete, and repairs 2 bent stop sign posts. The work is split by lot, so you can approve one lot, a few, or all five. Check the lots you want and your price updates. When you're ready, sign and send your selection to Todd.</p>
 
   <div class="grid">
     <div>
       <section class="card">
-        <div class="band"><h2>Choose your option</h2><span class="amt" id="bandamt">$0</span></div>
+        <div class="band"><h2>Choose your lots</h2><span class="amt" id="bandamt">$0</span></div>
         <div class="body">
-          <div class="gw"><strong>Thank you for being a repeat client.</strong> Every option includes 5% off. Better and Best also include 2 Van Accessible plaques at no charge.</div>
-
-          <label class="opt"><input type="radio" name="tier" value="good"><span><span class="t">Good</span>
-            <ul><li>Engineer-grade reflective aluminum on all regulatory and accessible-parking signs</li><li>Standard aluminum on informational signs</li><li>Stainless steel bolts, nuts, and washers mounted direct to the post</li></ul></span>
-            <span class="p"><span class="now" id="p-good"></span><span class="was" id="w-good"></span></span></label>
-
-          <label class="opt"><input type="radio" name="tier" value="better" checked><span><span class="t">Better</span><span class="tag">Recommended</span>
-            <ul><li>Commercial-grade reflective aluminum on every sign</li><li>Protective overlay film on the large fire lane, drop-off, and emergency vehicle signs</li><li>Stainless steel hardware with cast-aluminum brackets on round and square posts</li><li>2 Van Accessible plaques included free</li></ul></span>
-            <span class="p"><span class="now" id="p-better"></span><span class="was" id="w-better"></span></span></label>
-
-          <label class="opt"><input type="radio" name="tier" value="best"><span><span class="t">Best</span>
-            <ul><li>Heavy-gauge aluminum with high-intensity and diamond-grade sheeting on fire lane, emergency vehicle, and Do Not Enter signs</li><li>Tamper-resistant clamps and one-way security bolts on every sign</li><li>2 Van Accessible plaques included free</li></ul></span>
-            <span class="p"><span class="now" id="p-best"></span><span class="was" id="w-best"></span></span></label>
+          <div class="gw"><strong>Approve lots together and save.</strong> The main entrance, MOB, and OP together save $384. All five lots save $768. Bundle pricing applies when the lots are approved on one purchase order and scheduled on back-to-back workdays. Every price already includes your 5% repeat-client discount.</div>
+          <div class="quick"><button class="secondary" type="button" data-set="EMO">Priority bundle (recommended)</button><button class="secondary" type="button" data-set="EMOLW">All five lots</button></div>
+          <label class="opt sq"><input type="checkbox" name="lot" value="E" checked><span><span class="t">Main entrance and ER</span><span class="tag">Start here</span>
+            <ul><li>17 signs</li><li>Fire lane, emergency vehicle, Do Not Enter, stop, and drop-off signs</li></ul></span>
+            <span class="p"><span class="now" id="p-E"></span></span></label>
+          <label class="opt sq"><input type="checkbox" name="lot" value="M" checked><span><span class="t">Medical office building (MOB)</span><span class="tag">Start here</span>
+            <ul><li>13 signs</li><li>6 accessible-parking signs on new posts in concrete, plus 7 other signs</li></ul></span>
+            <span class="p"><span class="now" id="p-M"></span></span></label>
+          <label class="opt sq"><input type="checkbox" name="lot" value="O" checked><span><span class="t">Outpatient building (OP)</span><span class="tag">Start here</span>
+            <ul><li>12 signs</li><li>Accessible-parking, loading, patient, doctor, OPS, and oxygen signs</li></ul></span>
+            <span class="p"><span class="now" id="p-O"></span></span></label>
+          <label class="opt sq"><input type="checkbox" name="lot" value="L" ><span><span class="t">Main lot</span>
+            <ul><li>16 signs</li><li>5 accessible-parking signs, 11 other signs, and both bent stop sign posts</li></ul></span>
+            <span class="p"><span class="now" id="p-L"></span></span></label>
+          <label class="opt sq"><input type="checkbox" name="lot" value="W" ><span><span class="t">Employee entrance</span>
+            <ul><li>4 signs</li><li>Permit parking and smoke-free signs</li></ul></span>
+            <span class="p"><span class="now" id="p-W"></span></span></label>
+          <label class="opt sq"><input type="checkbox" id="ev"><span><span class="t">Optional: EV charging symbols</span>
+            <ul><li>2 painted pavement symbols, done on the OP visit</li></ul></span>
+            <span class="p"><span class="now">$457</span></span></label>
         </div>
       </section>
 
       <section class="card">
-        <div class="band"><h2>Scope of work</h2><span class="amt">35 signs</span></div>
+        <div class="band"><h2>Choose your hardware</h2></div>
         <div class="body">
-          <table class="scope">
-            <thead><tr><th>Sign</th><th>Qty</th><th>Location</th></tr></thead>
-            <tbody>
-              <tr><td>No Parking – Drop Off / Pickup Only (30" x 24")</td><td class="q">5</td><td>Both sides of the ER, east and west of the main entrance</td></tr>
-              <tr><td>No Parking – Fire Lane (30" x 24")</td><td class="q">3</td><td>Emergency vehicle route (2), main entrance (1)</td></tr>
-              <tr><td>Authorized Emergency Vehicles Only (30" x 24")</td><td class="q">2</td><td>Emergency vehicle route</td></tr>
-              <tr><td>Do Not Enter</td><td class="q">4</td><td>Entrance (2), emergency vehicle route (2)</td></tr>
-              <tr><td>Accessible parking (18" x 12")</td><td class="q">12</td><td>Main lot (6), MOB lot (2 replaced, 4 new)</td></tr>
-              <tr><td>Security Cameras in Use (18" x 24")</td><td class="q">2</td><td>Employee entrance</td></tr>
-              <tr><td>No Parking Any Time (18" x 12")</td><td class="q">1</td><td>South of the MOB and outpatient entrance</td></tr>
-              <tr><td>Reserved for Doctors (18" x 12")</td><td class="q">1</td><td>Outpatient lot</td></tr>
-              <tr><td>Reserved for RML Courier, custom (18" x 12")</td><td class="q">1</td><td>Southwest MOB lot</td></tr>
-              <tr><td>Private Parking (18" x 12")</td><td class="q">1</td><td>Southwest MOB lot</td></tr>
-              <tr><td>No Skateboarding, Bicycling, or Rollerblading (14" x 20")</td><td class="q">1</td><td>Southwest MOB lot</td></tr>
-              <tr><td>Parking by Permit Only (18" x 18")</td><td class="q">1</td><td>Employee parking</td></tr>
-              <tr><td>No Firearms Allowed on Property, door decal (10" x 7")</td><td class="q">1</td><td>Southwest door of the MOB</td></tr>
-            </tbody>
-          </table>
+          <label class="opt"><input type="radio" name="hw" value="good" checked><span><span class="t">Good</span>
+            <ul><li>Engineer-grade reflective aluminum on traffic, fire lane, and accessible-parking signs</li><li>Standard aluminum on informational signs</li><li>Stainless steel bolts, nuts, and washers</li></ul></span>
+            <span class="p"><span class="now">Included</span></span></label>
+          <label class="opt"><input type="radio" name="hw" value="best"><span><span class="t">Best</span>
+            <ul><li>The same signs, mounted with tamper-resistant hardware</li><li>One-way security bolts and breakaway nuts, so signs can't be removed with ordinary tools</li><li>Every sign except the door decal</li></ul></span>
+            <span class="p"><span class="now" id="p-hw"></span></span></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="band"><h2>Scope of work</h2><span class="amt">62 signs</span></div>
+        <div class="body">
+          <h3 class="lot">Main entrance and ER: 17 signs</h3>
+          <table class="scope"><thead><tr><th>Sign</th><th>Qty</th><th>Details</th></tr></thead><tbody><tr><td>No Parking, Drop-Off / Pick-Up Only</td><td class="q">6</td><td>12" x 18"; one has different wording, confirmed before ordering</td></tr><tr><td>No Parking, Fire Lane</td><td class="q">3</td><td>Priced at 12" x 18"; size confirmed on the pre-order walk</td></tr><tr><td>Authorized Emergency Vehicles Only</td><td class="q">2</td><td>12" x 18"</td></tr><tr><td>Do Not Enter</td><td class="q">2</td><td>24" x 24"</td></tr><tr><td>Stop</td><td class="q">1</td><td>New sign just past the main entrance, on an existing post</td></tr><tr><td>Main Entry Closed, Weekends and Holidays</td><td class="q">1</td><td>24" x 24", custom</td></tr><tr><td>No Parking, Loading Zone</td><td class="q">1</td><td>12" x 18"</td></tr><tr><td>No Smoking</td><td class="q">1</td><td>Small sign near the entrance walkway</td></tr></tbody></table>
+          <h3 class="lot">Medical office building (MOB): 13 signs</h3>
+          <table class="scope"><thead><tr><th>Sign</th><th>Qty</th><th>Details</th></tr></thead><tbody><tr><td>Accessible parking, missing</td><td class="q">4</td><td>New signs on 4 new posts set in concrete</td></tr><tr><td>Van Accessible, with plaque</td><td class="q">1</td><td>New sign on a new post set in concrete</td></tr><tr><td>Accessible parking, too low</td><td class="q">1</td><td>New sign, raised on a new post set in concrete</td></tr><tr><td>Do Not Enter</td><td class="q">1</td><td>24" x 24"</td></tr><tr><td>No Skateboarding, Bicycling, or Rollerblading</td><td class="q">2</td><td>20" x 14"</td></tr><tr><td>No Parking Any Time</td><td class="q">1</td><td>12" x 18"</td></tr><tr><td>Private Parking</td><td class="q">1</td><td>12" x 18"</td></tr><tr><td>Reserved for RML Courier</td><td class="q">1</td><td>12" x 18", custom</td></tr><tr><td>No Firearms door decal</td><td class="q">1</td><td>7" x 10"</td></tr></tbody></table>
+          <h3 class="lot">Outpatient building (OP): 12 signs</h3>
+          <table class="scope"><thead><tr><th>Sign</th><th>Qty</th><th>Details</th></tr></thead><tbody><tr><td>Accessible parking</td><td class="q">3</td><td>One on a new post in concrete, one on a taller post in its existing base, and one moved from across the lot onto a new post, with a painted symbol</td></tr><tr><td>Handicapped Loading / Unloading</td><td class="q">1</td><td>Taller post in its existing base</td></tr><tr><td>Reserved for Patients, 0600-1500, Monday-Friday</td><td class="q">1</td><td>12" x 18", custom</td></tr><tr><td>Reserved for Doctors</td><td class="q">3</td><td>12" x 18"</td></tr><tr><td>Reserved for OPS</td><td class="q">3</td><td>12" x 18"</td></tr><tr><td>Oxygen: No Smoking or Open Flames</td><td class="q">1</td><td>18" x 12", on the fence</td></tr></tbody></table>
+          <h3 class="lot">Main lot: 16 signs</h3>
+          <table class="scope"><thead><tr><th>Sign</th><th>Qty</th><th>Details</th></tr></thead><tbody><tr><td>Accessible parking</td><td class="q">5</td><td>New signs, lowered to the correct height</td></tr><tr><td>Stop</td><td class="q">1</td><td>Size confirmed on the pre-order walk</td></tr><tr><td>E.D. 30 Min Parking Only</td><td class="q">2</td><td>12" x 18"</td></tr><tr><td>Main Entry Closed, Weekends and Holidays</td><td class="q">1</td><td>24" x 24", custom</td></tr><tr><td>No Smoking</td><td class="q">5</td><td>18" x 18"</td></tr><tr><td>Smoke Free Campus, large</td><td class="q">1</td><td>30" x 24", on the wood posts</td></tr><tr><td>Security Notice / Video Surveillance</td><td class="q">1</td><td>12" x 9"</td></tr><tr><td>Bent stop sign posts</td><td class="q">&ndash;</td><td>Both repaired, with the stop signs kept: one post cut and reused, one replaced in concrete</td></tr></tbody></table>
+          <h3 class="lot">Employee entrance: 4 signs</h3>
+          <table class="scope"><thead><tr><th>Sign</th><th>Qty</th><th>Details</th></tr></thead><tbody><tr><td>Parking by Permit Only</td><td class="q">2</td><td>18" x 18"</td></tr><tr><td>Smoke Free Campus</td><td class="q">2</td><td>24" x 18", under the permit signs</td></tr></tbody></table>
           <ul class="inc">
-            <li>Pre-order walk to confirm each sign face, post type, and post size</li>
+            <li>Pre-order walk to confirm each sign face, location, post type, and size before anything is ordered</li>
             <li>Removal and disposal of all old signs and rusted hardware</li>
-            <li>New posts set in concrete for the 4 new accessible-parking signs</li>
-            <li>Signs mounted at the correct height, level, and facing traffic</li>
+            <li>Signs mounted level and facing traffic, with the bottom of each accessible-parking sign at least 60 inches above the ground</li>
+            <li>An OKIE811 utility locate before any digging or drilling</li>
             <li>Before-and-after photos of every sign location</li>
           </ul>
         </div>
@@ -157,10 +174,10 @@ footer ul { padding-left: 18px; }
         <div class="band"><h2>What we found on the walk</h2></div>
         <div class="body">
           <ul class="find">
-            <li>Several signs are cracked, faded, or torn, and much of the mounting hardware is rusted. Faded fire lane and accessible-parking signs are harder to enforce and can draw attention in an inspection.</li>
-            <li>The MOB lot has 2 posted accessible-parking signs; this proposal adds 4 more so each accessible stall there is signed.</li>
-            <li>With 12 accessible stalls on campus, accessibility guidelines call for at least 2 van-accessible stalls with a Van Accessible plaque. Better and Best include those plaques at no charge.</li>
-            <li>The 30" x 24" signs are custom sizes and ship 3 to 5 business days after proof approval. RemarkaPave confirms the fire lane sign color and wording with the Ponca City fire marshal before ordering.</li>
+            <li>Several signs are cracked, faded, or torn, and much of the mounting hardware is rusted. Faded fire lane and accessible-parking signs are harder to read and enforce.</li>
+            <li>Four accessible-parking signs at the MOB are missing, along with their posts. Others at the MOB and OP are on posts that are too short.</li>
+            <li>The three accessible stalls across the drive from the MOB have one marked access aisle, and no marked crossing directly from the stalls to the building. RemarkaPave recommends adding a second aisle and marked crossings. This is priced separately after the area is measured.</li>
+            <li>The Reserved for Patients post at the OP is rusted at the base. The price reuses that post if it's sound. If it isn't, RemarkaPave prices a replacement for your approval first.</li>
           </ul>
         </div>
       </section>
@@ -171,7 +188,7 @@ footer ul { padding-left: 18px; }
       <table><tbody id="sumrows"></tbody></table>
       <div class="sign">
         <h3>Sign and accept</h3>
-        <p>Signing here accepts the option selected on this page, the pricing shown, and the proposal's terms. Todd confirms your install date after he receives it.</p>
+        <p>Signing here accepts the lots and hardware selected on this page, the pricing shown, and the proposal's terms. Todd confirms your install date after he receives it.</p>
         <label class="f">Printed name<input type="text" id="sname" autocomplete="name"></label>
         <label class="f">Title<input type="text" id="stitle" autocomplete="organization-title"></label>
         <label class="f">PO number (if you have one)<input type="text" id="po" autocomplete="off"></label>
@@ -192,11 +209,13 @@ footer ul { padding-left: 18px; }
   <footer>
     <ul>
       <li><strong>Payment:</strong> 50% deposit.</li>
-      <li><strong>Schedule:</strong> install is scheduled after the deposit and sign delivery, typically 2 to 3 weeks out. Weather delays don't count against the schedule.</li>
-      <li><strong>Counts:</strong> quantities come from the site walk and are confirmed on the pre-order walk. Any added sign or post is priced and approved in writing first.</li>
+      <li><strong>Schedule:</strong> install is scheduled after the deposit or purchase order and sign delivery, typically 2 to 3 weeks out. Weather delays don't count against the schedule.</li>
+      <li><strong>Counts and sizes:</strong> quantities and sizes are confirmed on the pre-order walk. If a size or count changes, RemarkaPave prices the change for your written approval before ordering. The fire lane sign size, color, and wording are confirmed with the Ponca City fire marshal.</li>
+      <li><strong>Bundle pricing:</strong> applies when the lots are approved on one purchase order and scheduled on back-to-back workdays.</li>
       <li><strong>Site access:</strong> work times are coordinated with Facilities, with a clear path kept at the ER and main entrance at all times.</li>
-      <li><strong>Warranty:</strong> 1-year workmanship warranty on installation. It doesn't cover vehicle strikes, vandalism, or theft.</li>
-      <li><strong>Valid:</strong> 30 days from December 7, 2026.</li>
+      <li><strong>Warranty:</strong> upon full payment, RemarkaPave warrants the installation for one (1) year from completion against defects in workmanship. Claims must be made in writing within 14 days of discovering the problem, and the warranty is non-transferable. It doesn't cover vehicle strikes, vandalism, or theft.</li>
+      <li><strong>Separate job:</strong> this work is separate from the anti-slip crosswalks (RP-PRO-26-034) and goes on its own purchase order.</li>
+      <li><strong>Valid:</strong> 30 days from December 22, 2026.</li>
     </ul>
     <p>Thank you for the opportunity. We look forward to working with you. — Todd Bush, RemarkaPave LLC</p>
   </footer>
@@ -206,47 +225,53 @@ footer ul { padding-left: 18px; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
-  var TIERS = {
-    good:   { name: "Good",   base: 5435, plaques: false },
-    better: { name: "Better", base: 6615, plaques: true },
-    best:   { name: "Best",   base: 8500, plaques: true }
-  };
-  var DISC = 0.05, PLAQUE_VALUE = 150;
-  function disc(t) { return Math.round(TIERS[t].base * DISC); }
-  function net(t) { return TIERS[t].base - disc(t); }
-
-  Object.keys(TIERS).forEach(function (k) { $("p-" + k).textContent = fmt(net(k)); $("w-" + k).textContent = fmt(TIERS[k].base); });
+  var LOTS = {"E": {"name": "Main entrance and ER", "signs": 17, "base": 1719, "hw": 255}, "M": {"name": "Medical office building (MOB)", "signs": 13, "base": 2815, "hw": 180}, "O": {"name": "Outpatient building (OP)", "signs": 12, "base": 2216, "hw": 180}, "L": {"name": "Main lot", "signs": 16, "base": 2502, "hw": 240}, "W": {"name": "Employee entrance", "signs": 4, "base": 678, "hw": 60}};
+  var ORDER = ["E", "M", "O", "L", "W"], SAVE3 = 384, SAVE5 = 768, EV = 457;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[name="lot"]'));
 
   function calc() {
-    var k = document.querySelector('input[name="tier"]:checked').value;
-    var t = TIERS[k], d = disc(k), total = net(k);
+    var best = document.querySelector('input[name="hw"]:checked').value === "best";
+    var on = ORDER.filter(function (k) { return boxes.some(function (b) { return b.value === k && b.checked; }); });
+    var has = function (k) { return on.indexOf(k) > -1; };
+    if (!has("O")) $("ev").checked = false;
+    $("ev").disabled = !has("O");
+    var ev = $("ev").checked;
+    ORDER.forEach(function (k) { $("p-" + k).textContent = fmt(LOTS[k].base); });
+    var sub = 0, hw = 0, signs = 0, lines = [];
+    on.forEach(function (k) { sub += LOTS[k].base; hw += LOTS[k].hw; signs += LOTS[k].signs; lines.push([LOTS[k].name + ", " + LOTS[k].signs + " signs", fmt(LOTS[k].base)]); });
+    $("p-hw").textContent = "+" + fmt(hw);
+    if (best && on.length) lines.push(["Best: tamper-resistant hardware", fmt(hw)]);
+    if (ev) lines.push(["EV charging symbols", fmt(EV)]);
+    var save = on.length === 5 ? SAVE5 : (has("E") && has("M") && has("O") ? SAVE3 : 0);
+    var total = sub + (best ? hw : 0) + (ev ? EV : 0) - save;
     $("bandamt").textContent = fmt(total);
-    var rows = [];
-    rows.push("<tr><td>" + t.name + " option, 35 signs</td><td>" + fmt(t.base) + "</td></tr>");
-    if (t.plaques) rows.push('<tr class="disc"><td>2 Van Accessible plaques (' + fmt(PLAQUE_VALUE) + ' value)</td><td>Free</td></tr>');
-    rows.push('<tr class="disc"><td>Repeat client discount (5%)</td><td>–' + fmt(d) + "</td></tr>");
+    var rows = lines.map(function (l) { return "<tr><td>" + l[0] + "</td><td>" + l[1] + "</td></tr>"; });
+    if (save) rows.push('<tr class="disc"><td>' + (on.length === 5 ? "Full campus bundle" : "Priority bundle") + '</td><td>–' + fmt(save) + "</td></tr>");
+    if (!on.length) rows.push('<tr><td colspan="2" style="text-align:left;white-space:normal">Check at least one lot to see your price.</td></tr>');
     rows.push('<tr class="grand"><td>Total</td><td>' + fmt(total) + "</td></tr>");
     rows.push('<tr class="small"><td>Deposit (50%)</td><td>' + fmt(total / 2) + "</td></tr>");
     $("sumrows").innerHTML = rows.join("");
 
     var sname = $("sname").value.trim(), stitle = $("stitle").value.trim(), sig = $("sig").value.trim(), po = $("po").value.trim();
-    var signed = sname && sig && $("sagree").checked;
+    var signed = on.length && sname && sig && $("sagree").checked;
     var now = new Date();
     var when = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + ", " + now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-    $("stamp").textContent = signed ? "Signed " + when : "Fill in your name, signature, and the checkbox to sign.";
-    var text = "Integris Health Ponca City: campus sign replacement\nProposal RP-PRO-26-036\n\nSelected option: " + t.name + "\n" +
-      "- " + t.name + " option, 35 signs: " + fmt(t.base) + "\n" +
-      (t.plaques ? "- 2 Van Accessible plaques: free\n" : "") +
-      "- Repeat client discount (5%): -" + fmt(d) + "\n" +
-      "Total: " + fmt(total) + "\nDeposit (50%): " + fmt(total / 2) +
-      "\n\nACCEPTANCE\nI accept the option selected, the pricing shown, and the terms of proposal RP-PRO-26-036.\n" +
+    $("stamp").textContent = signed ? "Signed " + when : "Choose at least one lot, then fill in your name, signature, and the checkbox to sign.";
+    var text = "Integris Health Ponca City: campus sign replacement\nProposal RP-PRO-26-036, December 22, 2026\n\nSelected (" + signs + " signs, " + (best ? "Best" : "Good") + " hardware):\n" +
+      lines.map(function (l) { return "- " + l[0] + ": " + l[1]; }).join("\n") +
+      (save ? "\n- Bundle savings: -" + fmt(save) : "") +
+      "\nTotal: " + fmt(total) + "\nDeposit (50%): " + fmt(total / 2) +
+      "\n\nACCEPTANCE\nI accept the lots and hardware selected, the pricing shown, and the terms of proposal RP-PRO-26-036.\n" +
       "Signature: /s/ " + sig + "\nPrinted name: " + sname + (stitle ? "\nTitle: " + stitle : "") + (po ? "\nPO number: " + po : "") +
       "\nClient: Integris Health\nSigned electronically: " + when;
     ["mail", "copy", "print"].forEach(function (id) { $(id).classList.toggle("off", !signed); $(id).setAttribute("aria-disabled", String(!signed)); });
-    $("mail").href = "mailto:Todd@remarkapave.com?subject=" + encodeURIComponent("Signed: Integris sign replacement, RP-PRO-26-036 (" + t.name + ")") + "&body=" + encodeURIComponent(text);
+    $("mail").href = "mailto:Todd@remarkapave.com?subject=" + encodeURIComponent("Signed: Integris sign replacement, RP-PRO-26-036 (" + on.length + (on.length === 1 ? " lot)" : " lots)")) + "&body=" + encodeURIComponent(text);
     $("copy").dataset.text = text;
   }
 
+  document.querySelectorAll("[data-set]").forEach(function (b) {
+    b.addEventListener("click", function () { boxes.forEach(function (x) { x.checked = b.dataset.set.indexOf(x.value) > -1; }); calc(); });
+  });
   document.querySelectorAll("input").forEach(function (el) { el.addEventListener("change", calc); el.addEventListener("input", calc); });
   $("copy").addEventListener("click", function () {
     var t = this.dataset.text;
