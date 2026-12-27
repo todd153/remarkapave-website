@@ -8,7 +8,7 @@ export const services = [
     short: 'Line Striping',
     priceFrom: 'Priced per stall — free written quote',
     blurb:
-      'Crisp, bright, ADA-compliant lines laid with a Titan PowrLiner 2850 and commercial-grade water-based traffic paint — fast-dry, low-odor, and open again the same day. New layouts or re-stripes.',
+      'Crisp, bright, ADA-compliant lines laid with a Titan PowrLiner 2850 and Aexcel Gorilla acrylic traffic paint — fast-dry and open again the same day. Thermoplastic is available for high-wear markings. New layouts or re-stripes.',
     answer:
       'RemarkaPave stripes commercial parking lots across Ponca City, Kay County, and the Tulsa metro. Re-stripes are priced per stall and quoted in writing — ADA stalls, fire lanes, arrows, and stencils itemized — before work begins.',
     included: [
@@ -21,7 +21,7 @@ export const services = [
     faqs: [
       { q: 'How much does parking lot striping cost?', a: 'Striping is priced per stall, and every job gets a free written materials-and-labor quote before we start — most come back within one business day. Job minimums apply.' },
       { q: 'How often should I re-stripe my lot?', a: 'Most Oklahoma lots need re-striping every 18–24 months. High-traffic retail lots fade faster; we check line condition free during any visit.' },
-      { q: 'What paint do you use?', a: 'Commercial-grade water-based traffic paint as standard — it holds its brightness under heavy traffic and Oklahoma weather, dries fast, stays low-odor, and lets most lots reopen the same day. Solvent-based acrylic is available when a job or a bid spec calls for it, quoted as a specified upgrade. Either way it is commercial material through a Titan PowrLiner 2850, not box-store paint through a rented walk-behind.' },
+      { q: 'What paint do you use?', a: 'Aexcel Gorilla acrylic traffic paint as standard. It holds its brightness under heavy traffic and Oklahoma weather, dries fast, and lets most lots reopen the same day. Thermoplastic is available for crosswalks, stop bars, arrows, and other high-wear markings, quoted as an option. Either way it is commercial material through a Titan PowrLiner 2850, not box-store paint through a rented walk-behind.' },
       { q: 'Can you work around business hours?', a: 'Yes. We stripe early mornings, evenings, or in phases so your lot never has to fully close.' },
     ],
   },
