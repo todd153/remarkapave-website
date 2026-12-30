@@ -8,7 +8,7 @@ export const services = [
     short: 'Line Striping',
     priceFrom: 'Priced per stall — free written quote',
     blurb:
-      'Crisp, bright, ADA-compliant lines laid with a Titan PowrLiner 2850 and commercial-grade water-based traffic paint — fast-dry, low-odor, and open again the same day. New layouts or re-stripes.',
+      'Crisp, bright, ADA-compliant lines laid with a Titan PowrLiner 2850 and Aexcel Gorilla acrylic traffic paint — fast-dry and open again the same day. Thermoplastic is available for high-wear markings. New layouts or re-stripes.',
     answer:
       'RemarkaPave stripes commercial parking lots across Ponca City, Kay County, and the Tulsa metro. Re-stripes are priced per stall and quoted in writing — ADA stalls, fire lanes, arrows, and stencils itemized — before work begins.',
     included: [

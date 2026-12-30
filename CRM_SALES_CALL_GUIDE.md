@@ -156,7 +156,7 @@ Care plan inquiry (any size) = **HIGHEST PRIORITY** → MRR engine
 ## **Objection Handling**
 
 ### **"I'm getting 3 quotes"**
-*"That's smart. Here's what to compare: paint grade (we use PROMAR commercial), crew experience, and timeline. Cheap quote usually means cheaper paint and rushed work — you end up restriping in 2 years. Our quote breaks all that out so you can actually compare apples."*
+*"That's smart. Here's what to compare: paint grade (we use Aexcel Gorilla traffic paint, with thermoplastic available for high-wear markings), crew experience, and timeline. Cheap quote usually means cheaper paint and rushed work — you end up restriping in 2 years. Our quote breaks all that out so you can actually compare apples."*
 
 ### **"Your price is higher than [competitor]"**
 *"Could be. What did they quote you?"* [Listen]
