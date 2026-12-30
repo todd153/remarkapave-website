@@ -33,7 +33,7 @@ const pricingFaqs = [
   },
   {
     q: 'What is the minimum job size?',
-    a: 'RemarkaPave has a $600 job minimum. Smaller jobs are welcome when bundled - for example, a quick crack fill, oil stain treatment, and ADA stencil re-do can often combine into a single efficient visit that clears the minimum.',
+    a: 'RemarkaPave has a $500 job minimum, and it includes mobilization. Smaller jobs are welcome when bundled - for example, a quick crack fill, oil stain treatment, and ADA stencil re-do can often combine into a single efficient visit that clears the minimum.',
   },
 ];
 
@@ -52,15 +52,78 @@ const processFaqs = [
   },
   {
     q: 'Can you work around my business hours so my lot does not have to close?',
-    a: 'Yes - early mornings, evenings, and phased striping (one section at a time) are all options. Sealcoating typically needs the lot closed for 4-6 hours for curing, but we schedule it around your slowest period.',
+    a: 'Yes. We schedule from 6 AM to 10 PM, seven days a week, at our regular rate, so early mornings, evenings, weekends, and phased striping (one section at a time) are all options. Overnight work outside those hours, which needs lighting, is quoted separately. Sealcoating typically needs the lot closed for 4-6 hours for curing, but we schedule it around your slowest period.',
   },
   {
     q: 'How long does striping take to dry?',
-    a: 'Commercial water-based traffic paint is touch-dry in roughly 20-30 minutes under normal Oklahoma conditions, and most lots take traffic again within about an hour. We will give you the all-clear time in the quote based on the weather forecast for your job day.',
+    a: 'Our Aexcel Gorilla traffic paint is ready for traffic in about 30 minutes in normal weather, and longer when it is cool or humid. We give you the all-clear time in the quote based on the forecast for your job day, and we tell you when the lot can reopen before we leave.',
   },
   {
     q: 'Do you provide written contracts?',
     a: 'Yes. Every job gets a written materials-and-labor quote before work starts. You approve it, we do the work. No surprise add-ons.',
+  },
+];
+
+const hiringFaqs = [
+  {
+    q: 'What do you need from me to quote striping?',
+    a: `Tell us roughly how many stalls you have, whether the layout stays the same or changes, and what else needs paint (arrows, crosswalks, curbs, fire lanes). Let us know if the pavement is new, freshly sealcoated, or concrete, and when the lot can be empty. You don't need to measure anything. We walk the lot ourselves, and your free RemarkaReport comes with the quote.`,
+  },
+  {
+    q: 'Why is one striping quote so much lower than the others?',
+    a: `Low quotes usually leave something out. Compare the paint product, how thick it goes on, the number of coats, ADA stalls and signs, removing old lines, and whether a second visit is included. Ask each company to price the same written scope, then compare what's included before you compare totals.`,
+  },
+  {
+    q: 'How often should I restripe my parking lot?',
+    a: `Most lots need it every 12 to 24 months, depending on traffic. Lots that get plowed fade faster, because the first winter takes the biggest toll. Don't wait on accessible stalls or fire lanes. If drivers can't clearly read them, restripe them now.`,
+  },
+  {
+    q: 'What paint do you use? Can I see the data sheet?',
+    a: `We stripe with Aexcel Gorilla traffic paint, and we lay thermoplastic for high-wear markings like crosswalks, stop bars, and arrows. We send you the product data sheet with your quote on request. It shows the thickness, temperature, and dry time the manufacturer requires, so you can check that the job meets it.`,
+  },
+  {
+    q: 'How thick do you apply the paint?',
+    a: `We apply striping paint at 15 mils wet. Thin paint is the most common reason lines fade early, and it's an easy corner for a low bid to cut. Your quote states the thickness in writing.`,
+  },
+  {
+    q: 'One coat or two?',
+    a: `A restripe over sound lines usually takes one full-thickness coat. New layouts, badly faded lines, and heavy-traffic areas hold up longer with a second coat, and your quote shows it as an option so you can choose.`,
+  },
+  {
+    q: 'What weather do you need to stripe?',
+    a: `The pavement has to be clean and dry, and it has to stay above 50°F for the next 24 hours with no rain in that window. We make the weather call. If conditions won't let the paint cure properly, we move the date, because paint laid down in bad weather is how lines peel early.`,
+  },
+  {
+    q: 'Paint or thermoplastic: which should I choose?',
+    a: `Paint is the right choice for most stall lines, especially on lots you sealcoat every few years. Thermoplastic lasts longer under constant turning and braking, so it fits crosswalks, stop bars, and arrows in busy entrances that aren't due for sealcoat soon. We quote either and tell you where each makes sense on your lot.`,
+  },
+  {
+    q: 'Who closes the lot and moves cars?',
+    a: `You or your property manager clear the lot of vehicles before we start, and we bring the cones. We can stripe in sections so part of your lot stays open.`,
+  },
+  {
+    q: 'What happens to the old lines if the layout changes?',
+    a: `We pressure wash loose paint off and black out any old lines that conflict with the new layout, so drivers don't follow ghost lines. Painting fresh lines over loose old paint is a common cause of peeling, so we deal with it before we stripe.`,
+  },
+  {
+    q: 'Do I need a permit to restripe?',
+    a: `No. Pavement maintenance like restriping, sealcoating, and crack filling doesn't need a permit. We call 811 before any work that goes into the ground, like setting sign posts or wheel stop pins.`,
+  },
+  {
+    q: `Will you walk the lot with me when you're done?`,
+    a: `Yes. We do a final walkthrough with you, take dated photos of the finished work, and keep them with your warranty.`,
+  },
+  {
+    q: 'What does your striping warranty cover?',
+    a: `Our striping is warrantied for 12 months against peeling, flaking, or lifting caused by surface prep or application. Normal fading from traffic and weather, snowplow damage, and spills aren't covered. The warranty takes effect upon full payment, it's non-transferable, and claims must be made in writing within 14 days of finding the problem.`,
+  },
+  {
+    q: 'Are you insured, and can you send a certificate of insurance?',
+    a: `Yes. RemarkaPave LLC carries general liability and workers' compensation insurance, and our agent sends your certificate of insurance directly.`,
+  },
+  {
+    q: 'When is payment due?',
+    a: `We take a 50% deposit when you accept the quote, and the remaining 50% is due when the work is complete.`,
   },
 ];
 
@@ -100,9 +163,25 @@ const adaFaqs = [
     q: 'What makes a parking lot ADA compliant?',
     a: 'The main requirements: correct number of accessible stalls for your total stall count, at least one van-accessible stall (wider, with a larger access aisle), stalls as close as possible to the accessible entrance, correct ISA (wheelchair) symbol stenciling, and an unobstructed access route from the stall to the building entrance. Fire lane and no-parking zone markings are separate from ADA but often updated at the same time.',
   },
+  {
+    q: 'How wide do accessible stalls and aisles have to be?',
+    a: `A car stall is at least 8 feet wide with a 5-foot access aisle. A van stall is either 11 feet with a 5-foot aisle or 8 feet with an 8-foot aisle. The stall and aisle have to be close to level and sit on the shortest route to an accessible entrance. Some states and cities require more, so we check local rules before we paint.`,
+  },
+  {
+    q: 'Does restriping or sealcoating mean my lot has to meet current ADA rules?',
+    a: `Repainting existing lines in place is normally treated as maintenance. Resealing, resurfacing, changing the layout, or adding stalls counts as an alteration, and the finished lot has to have the right number and size of accessible stalls. If you're sealcoating, that's the time to get the ADA count right, and we plan it before the old lines disappear.`,
+  },
+  {
+    q: 'Are accessible parking signs and posts included?',
+    a: `We install accessible parking signs and posts, and your quote lists them in writing. Every accessible stall needs a posted sign, and van stalls need "van accessible" on the sign.`,
+  },
+  {
+    q: 'What color should fire lanes and curbs be?',
+    a: `Fire lanes get red, with white "NO PARKING FIRE LANE" lettering. Letter size and spacing differ from town to town, so we confirm them with your fire department before we paint and you don't pay to redo it.`,
+  },
 ];
 
-const allFaqs = [...pricingFaqs, ...processFaqs, ...comparisonFaqs, ...adaFaqs];
+const allFaqs = [...pricingFaqs, ...processFaqs, ...hiringFaqs, ...comparisonFaqs, ...adaFaqs];
 ---
 
 <Base {title} {description} schema={[faqSchema(allFaqs), breadcrumbSchema(trail)]}>
@@ -121,6 +200,9 @@ const allFaqs = [...pricingFaqs, ...processFaqs, ...comparisonFaqs, ...adaFaqs];
 
       <h2 style="margin-top:2.5rem;">Process & scheduling</h2>
       <FaqBlock faqs={processFaqs} />
+
+      <h2 style="margin-top:2.5rem;">Hiring a striping company: what to ask</h2>
+      <FaqBlock faqs={hiringFaqs} />
 
       <h2 style="margin-top:2.5rem;">Comparisons - striping vs. repaving, hot vs. cold, and more</h2>
       <FaqBlock faqs={comparisonFaqs} />

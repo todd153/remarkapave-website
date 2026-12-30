@@ -130,7 +130,7 @@ export const townServices = [
     faqsFor: (t) => [
       { q: `How much does parking lot striping cost in ${t.name}?`, a: 'Striping is priced per stall, with ADA work, stencils, and new layouts itemized in a free written quote — most estimates come back within a day. Job minimums apply for metro routes.' },
       { q: 'How long does striping take?', a: 'Most lots are striped in a single visit, scheduled around your business hours. Paint is drive-ready fast — we’ll give you exact times in the quote.' },
-      { q: 'Are you licensed and insured?', a: 'Yes — RemarkaPave LLC is licensed and insured, and every job gets a written materials-and-labor breakdown.' },
+      { q: 'Are you insured?', a: `Yes. RemarkaPave LLC carries general liability and workers' compensation insurance, and every job gets a free written quote.` },
       { q: `Do you handle ADA compliance in ${t.name}?`, a: 'Yes — correct stall counts, van-accessible placement, access aisles, and symbols that pass inspection.' },
     ],
   },

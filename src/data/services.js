@@ -21,8 +21,8 @@ export const services = [
     faqs: [
       { q: 'How much does parking lot striping cost?', a: 'Striping is priced per stall, and every job gets a free written materials-and-labor quote before we start — most come back within one business day. Job minimums apply.' },
       { q: 'How often should I re-stripe my lot?', a: 'Most Oklahoma lots need re-striping every 18–24 months. High-traffic retail lots fade faster; we check line condition free during any visit.' },
-      { q: 'What paint do you use?', a: 'Commercial-grade water-based traffic paint as standard — it holds its brightness under heavy traffic and Oklahoma weather, dries fast, stays low-odor, and lets most lots reopen the same day. Solvent-based acrylic is available when a job or a bid spec calls for it, quoted as a specified upgrade. Either way it is commercial material through a Titan PowrLiner 2850, not box-store paint through a rented walk-behind.' },
-      { q: 'Can you work around business hours?', a: 'Yes. We stripe early mornings, evenings, or in phases so your lot never has to fully close.' },
+      { q: 'What paint do you use?', a: 'Aexcel Gorilla traffic paint, applied at 15 mils wet through a Titan PowrLiner 2850, not box-store paint through a rented walk-behind. For high-wear markings like crosswalks, stop bars, and arrows, we also lay thermoplastic. Most lots reopen the same day.' },
+      { q: 'Can you work around business hours?', a: 'Yes. We stripe from 6 AM to 10 PM, seven days a week, at our regular rate, or in phases so your lot never has to fully close. Overnight work outside those hours is quoted separately.' },
     ],
   },
   {
