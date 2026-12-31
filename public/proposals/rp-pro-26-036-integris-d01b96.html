@@ -150,6 +150,44 @@ span.code { font-size: 14px; color: var(--grey); }
 #viewer .nophoto { padding: 24px 16px; color: var(--grey); }
 #viewer .nav { display: flex; justify-content: space-between; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); }
 #viewer .nav button { font-size: 15px; }
+
+.opt .d { color: var(--grey); font-size: 15px; margin-top: 2px; }
+.mapcard .tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.mapcard .tabs button { flex: 1 1 160px; font-size: 15px; }
+.mapcard .tabs button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.mapbox { position: relative; width: 100%; border-radius: 8px; overflow: hidden; background: #22262e; }
+.mapbox img { display: block; width: 100%; height: auto; }
+.mk { position: absolute; transform: translate(-50%, -50%); min-width: 26px; height: 26px; padding: 0 4px; border-radius: 13px; border: 2px solid #fff; font: 700 11px/22px var(--display); color: #fff; cursor: pointer; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.mk.decal { border-radius: 4px; }
+.mk.st-new { border-color: #FF3B3B; border-width: 3px; }
+.mk.st-size { border-color: var(--yellow); border-width: 3px; }
+.mk.dark { color: #111; }
+.mk.dim { opacity: .35; }
+.mk:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; margin: 10px 0 0; color: var(--grey); }
+.legend span.dot { display: inline-block; width: 12px; height: 12px; border-radius: 6px; vertical-align: -1px; margin-right: 5px; }
+.legend span.ring { display: inline-block; width: 12px; height: 12px; border-radius: 6px; vertical-align: -1px; margin-right: 5px; background: #8a8a8a; border: 3px solid; box-sizing: border-box; }
+button.code { font: 700 14px var(--body); color: var(--blue); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+span.code { font-size: 14px; color: var(--grey); }
+@media (max-width: 600px) { .mk { min-width: 19px; height: 19px; border-radius: 10px; font-size: 8.5px; line-height: 15px; padding: 0 2px; border-width: 1.5px; } .mk.st-new, .mk.st-size { border-width: 2px; } }
+.thanks { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; background: var(--black); color: #fff; border-radius: 10px; padding: 14px 18px; margin: 0 0 18px; max-width: 760px; }
+.thanks .pct { font-family: var(--display); font-weight: 700; font-size: 40px; color: var(--yellow); line-height: 1; }
+.thanks .h { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--yellow); margin: 0 0 2px; }
+.thanks p { margin: 0; font-size: 16px; }
+.thanks strong.amt { color: var(--yellow); }
+.opt .p .save { display: block; font-size: 13px; font-weight: 700; color: var(--good); margin-top: 2px; }
+aside tr.thx td { background: #FFF6CC; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 16px; padding: 10px 16px; border-top: 2px solid var(--yellow); }
+aside tr.thx td:last-child { color: var(--good); font-size: 18px; }
+#viewer { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+#viewer.on { display: flex; }
+#viewer .box { background: #fff; border-radius: 10px; max-width: 720px; width: 100%; max-height: 92vh; overflow: auto; }
+#viewer .hd { display: flex; justify-content: space-between; gap: 12px; align-items: start; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+#viewer h3 { font-family: var(--display); font-size: 17px; margin: 0; }
+#viewer .info { font-size: 15px; color: var(--grey); margin: 2px 0 0; }
+#viewer img { display: block; width: 100%; height: auto; }
+#viewer .nophoto { padding: 24px 16px; color: var(--grey); }
+#viewer .nav { display: flex; justify-content: space-between; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); }
+#viewer .nav button { font-size: 15px; }
 </style>
 </head>
 <body>
@@ -165,6 +203,7 @@ span.code { font-size: 14px; color: var(--grey); }
     <div><div class="lbl">Details</div>Proposal RP-PRO-26-036 (preliminary)<br>December 30, 2026 · Valid 30 days<br>RemarkaPave LLC — Ponca City, OK</div>
   </div>
   <p class="lead">RemarkaPave replaces up to 89 faded, damaged, and missing signs and door decals across the campus, in six areas. The work also includes 9 new posts set in concrete, 2 taller posts in existing bases, and repairs to 2 bent stop sign posts. Choose an option and the areas you want, and your price updates. When you're ready, sign and send your selection to Todd.</p>
+  <div class="thanks" role="note"><div class="pct">5%<br><span style="font-size:15px">off</span></div><div><p class="h">A thank-you for being a repeat client</p><p>Because Integris has trusted RemarkaPave with work before, every price on this page is already 5% lower. <span id="thxline"></span></p></div></div>
   <p class="lead"><strong>See every sign:</strong> the map below shows where each one is. Tap a number on the map, or in the scope list, to see the photo from the December 26 walk.</p>
   <div class="gw" style="max-width:72ch;margin-bottom:22px"><strong>Preliminary pricing.</strong> The sign and post prices come from the supplier's December quotes. The door decals, the three engraved plates, and the mounting hardware are still estimates while that pricing comes in. You get final prices before anything is ordered, and any change is yours to approve in writing first.</div>
 
@@ -175,14 +214,14 @@ span.code { font-size: 14px; color: var(--grey); }
         <div class="body">
           <label class="opt"><input type="radio" name="tier" value="good"><span><span class="t">Good</span>
             <div class="d">Engineer-grade reflective signs, the standard grade for parking lots, with stainless hardware.</div></span>
-            <span class="p"><span class="was" id="tw-good"></span><span class="now" id="tp-good"></span></span></label>
+            <span class="p"><span class="was" id="tw-good"></span><span class="now" id="tp-good"></span><span class="save" id="ts-good"></span></span></label>
           <label class="opt"><input type="radio" name="tier" value="better" checked><span><span class="t">Better</span><span class="tag">Recommended</span>
             <div class="d">The same signs, mounted with tamper-resistant security hardware, so they can't be removed with ordinary tools.</div></span>
-            <span class="p"><span class="was" id="tw-better"></span><span class="now" id="tp-better"></span></span></label>
+            <span class="p"><span class="was" id="tw-better"></span><span class="now" id="tp-better"></span><span class="save" id="ts-better"></span></span></label>
           <label class="opt"><input type="radio" name="tier" value="best"><span><span class="t">Best</span>
             <div class="d">Security hardware plus high-intensity reflective signs, which are brighter at night and usually last longer outdoors.</div></span>
-            <span class="p"><span class="was" id="tw-best"></span><span class="now" id="tp-best"></span></span></label>
-          <p class="note">Each price is for the areas you check in step 2. Security hardware goes on every sign except the door decals and stickers.</p>
+            <span class="p"><span class="was" id="tw-best"></span><span class="now" id="tp-best"></span><span class="save" id="ts-best"></span></span></label>
+          <p class="note">Each price is for the areas you check in step 2, with your 5% repeat-client discount already taken off. Security hardware goes on every sign except the door decals and stickers.</p>
         </div>
       </section>
 
@@ -339,6 +378,7 @@ span.code { font-size: 14px; color: var(--grey); }
     Object.keys(TIERS).forEach(function (t) {
       var p = price(t, on.length ? on : ORDER, one);
       $("tp-" + t).textContent = fmt(p[1] + (ev ? EV[1] : 0)); $("tw-" + t).textContent = fmt(p[0] + (ev ? EV[0] : 0));
+      $("ts-" + t).textContent = "You save " + fmt(p[0] - p[1] + (ev ? EV[0] - EV[1] : 0));
     });
     var save = one && on.length > 1 ? TRIP[1] * (on.length - 1) : 0;
     $("p-save").textContent = save ? "–" + fmt(save) : "";
@@ -352,7 +392,8 @@ span.code { font-size: 14px; color: var(--grey); }
     if (save) rows.push('<tr class="disc"><td>One job, ' + on.length + " areas</td><td>–" + fmt(save) + "</td></tr>");
     if (!on.length) rows.push('<tr><td colspan="2" style="text-align:left;white-space:normal">Check at least one area to see your price.</td></tr>');
     if (on.length) rows.push('<tr class="small"><td>Regular price</td><td><span class="was">' + fmt(reg) + "</span></td></tr>");
-    if (on.length) rows.push('<tr class="disc"><td>5% repeat-client discount</td><td>–' + fmt(reg - total) + "</td></tr>");
+    if (on.length) rows.push('<tr class="thx"><td>Your 5% repeat-client savings</td><td>–' + fmt(reg - total) + "</td></tr>");
+    $("thxline").innerHTML = on.length ? 'On your current choice, that\'s <strong class="amt">' + fmt(reg - total) + "</strong> off the regular price of " + fmt(reg) + "." : "";
     rows.push('<tr class="grand"><td>Total</td><td>' + fmt(total) + "</td></tr>");
     rows.push('<tr class="small"><td>Deposit (50%)</td><td>' + fmt(total / 2) + "</td></tr>");
     $("sumrows").innerHTML = rows.join("");
@@ -366,7 +407,7 @@ span.code { font-size: 14px; color: var(--grey); }
     var text = "Integris Health Ponca City: campus sign replacement\nProposal RP-PRO-26-036 (preliminary), December 30, 2026\n\nOption: " + TIERS[tier] + "\nAreas (" + signs + " signs and decals):\n" +
       lines.map(function (l) { return "- " + l[0] + ": " + l[1]; }).join("\n") +
       (save ? "\n- One job savings: -" + fmt(save) : "\n- Areas done separately") +
-      "\nTotal: " + fmt(total) + "\nDeposit (50%): " + fmt(total / 2) +
+      "\nRegular price: " + fmt(reg) + "\nRepeat-client savings (5%): -" + fmt(reg - total) + "\nTotal: " + fmt(total) + "\nDeposit (50%): " + fmt(total / 2) +
       (notes ? "\n\nNotes: " + notes : "") +
       "\n\nACCEPTANCE\nI accept the option and areas selected, the pricing shown, and the terms of proposal RP-PRO-26-036.\n" +
       "Signature: /s/ " + sig + "\nPrinted name: " + sname + (stitle ? "\nTitle: " + stitle : "") + (po ? "\nPO number: " + po : "") +
