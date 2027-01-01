@@ -261,11 +261,11 @@ export const services = [
     slug: 'remarkareport',
     name: 'The RemarkaReport™ — Pavement Assessment',
     short: 'RemarkaReport™',
-    priceFrom: '$500 per lot, credited toward your job',
+    priceFrom: '$500 one time, or plans from $450 a year',
     blurb:
       'A photo-documented lot condition report with a PASER rating and a year-by-year maintenance plan.',
     answer:
-      'The RemarkaReport™ is RemarkaPave’s one-time pavement condition report: a documented lot walk with dated photos, a PASER rating from 1 to 10 in plain English, and a phased 1–4 year maintenance plan. It’s $500 for most single lots, and the full fee comes off any job of $1,000 or more booked within 60 days. Every free quote still comes with a shorter lot check.',
+      'The RemarkaReport™ is RemarkaPave’s one-time pavement condition report: a documented lot walk with dated photos, a PASER rating from 1 to 10 in plain English, and a phased 1–4 year maintenance plan. It’s $500 for most single lots, and the full fee comes off any job of $1,000 or more booked within 60 days. For an ongoing photo record, monthly, quarterly, and yearly plans start at $450 a year. Every free quote still comes with a shorter lot check.',
     included: [
       'Full lot walk with dated photos of every problem area',
       'PASER condition rating from 1 to 10, in plain English',
@@ -279,6 +279,7 @@ export const services = [
       { q: 'Who is a RemarkaReport™ for?', a: 'Owners budgeting for next year, property managers reporting to an owner, buyers checking a lot before they close, and anyone documenting pavement damage for an insurance claim.' },
       { q: 'What does it cost?', a: '$500 for one lot up to about 60 stalls. Larger lots and multi-lot sites start at $750, quoted before the visit. Add $150 past 45 miles from Ponca City, or for delivery within 2 business days. Payment is due when you book.' },
       { q: 'What if I book work afterward?', a: 'The full report fee comes off any job of $1,000 or more booked with RemarkaPave within 60 days of the report date.' },
+      { q: 'Do you offer ongoing photo updates?', a: 'Yes. RemarkaReport Yearly is $450 a year for one full report each year, with photos side by side against last year’s. RemarkaReport Quarterly is $225 a quarter for a full report and 3 photo check-ins. RemarkaReport Monthly is $135 a month for a full report and 11 photo check-ins. Each check-in brings dated photos of the same tracked spots, a one-page update with the current rating, and a same-day call if something is urgent. Plans run 12 months, need 30 days’ notice to cancel, and cover sites within 45 miles of Ponca City. Each plan year carries a $450 credit toward any job of $1,000 or more booked within 60 days of that year’s full report.' },
       { q: 'Is the quote still free?', a: 'Yes. Every free quote comes with a lot check: photos of the problems we find and what to fix first. The RemarkaReport™ is the full written report, for when you want it with or without work.' },
       { q: 'How does it work?', a: 'Book by phone, text, or email. Pick a date for the lot walk; you don’t need to be there. Todd walks, measures, and photographs the lot, then sends the PDF and goes over it with you on a short call if you want.' },
       { q: 'Can I use it for a purchase or an insurance claim?', a: 'You can use it as dated photo documentation of the lot’s condition. It’s a pavement contractor’s visual assessment, not an engineering study, a code inspection, or an insurance adjustment. RemarkaPave LLC is insured.' },
