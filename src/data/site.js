@@ -42,9 +42,9 @@ export const site = {
 };
 
 export const trustSignals = [
-  'Licensed & Insured',
-  'Free Quote + Lot Assessment',
-  'Written Materials & Labor Quotes',
+  'Insured',
+  'Free Quote + Lot Check',
+  'Clear Written Quotes',
   'Owner On Every Job',
 ];
 

@@ -19,7 +19,7 @@ const homeFaqs = [
   { q: 'Is RemarkaPave insured?', a: `Yes. RemarkaPave LLC carries general liability and workers' compensation insurance, our agent sends your certificate of insurance directly, and every job gets a free written quote.` },
   { q: 'What does your striping warranty cover?', a: `Our striping is warrantied for 12 months against peeling, flaking, or lifting caused by surface prep or application. Normal fading from traffic and weather isn't covered. The warranty takes effect upon full payment, it's non-transferable, and claims must be made in writing within 14 days of finding the problem.` },
   { q: 'Does sealcoating mean my lot has to meet current ADA rules?', a: `Yes. Resealing, resurfacing, or changing the layout counts as an alteration, so the finished lot has to have the right number and size of accessible stalls. We plan the ADA count before the old lines disappear.` },
-  { q: 'What is a RemarkaReport™?', a: 'Our branded pavement assessment: a documented lot walk with photos, plain-English condition grades, and a prioritized 1–3 year maintenance plan. It comes free with every quote.' },
+  { q: 'What is a RemarkaReport™?', a: 'Our branded pavement assessment: a documented lot walk with dated photos, a PASER condition rating, and a phased 1–4 year maintenance plan. It’s $500 for most lots and credited toward any job of $1,000 or more booked within 60 days. Every free quote includes a shorter lot check.' },
 ];
 
 // Five groups instead of 14 separate cards, so visitors find their need fast.
@@ -125,16 +125,17 @@ const description =
   <section class="section">
     <div class="container grid grid-2" style="align-items:center;">
       <div>
-        <span class="kicker">Included With Every Quote</span>
-        <h2>Your free quote comes with a RemarkaReport™</h2>
+        <span class="kicker">Know Your Lot First</span>
+        <h2>The RemarkaReport™: a condition report you own</h2>
         <p class="lede" style="margin-top:14px;">
-          When we come out to quote your lot, we also walk the whole property, photograph every
-          problem area, grade the condition in plain English, and hand you a prioritized 1–3 year
-          maintenance plan. One visit, one request, no charge.
+          We walk the whole property, photograph every problem area, rate the pavement in plain
+          English, and hand you a phased 1–4 year maintenance plan. It’s $500 for most lots, and the
+          full fee comes off any job of $1,000 or more booked within 60 days. Every free quote still
+          comes with a lot check.
         </p>
         <div style="margin-top:20px; display:flex; gap:14px; flex-wrap:wrap;">
-          <a class="btn btn-primary" href="/free-quote/">Get my free quote</a>
-          <a class="btn btn-outline" href="/services/remarkareport/">What's in the report</a>
+          <a class="btn btn-primary" href="/services/remarkareport/">Book a RemarkaReport™</a>
+          <a class="btn btn-outline" href="/free-quote/">Get a free quote instead</a>
         </div>
       </div>
       <div class="card" style="border-left:5px solid var(--yellow);">
@@ -144,7 +145,7 @@ const description =
           <li>Stall count + ADA compliance check</li>
           <li>Crack, pothole &amp; drainage inventory</li>
           <li>Plain-English condition grades</li>
-          <li>Prioritized maintenance budget plan</li>
+          <li>Phased 1–4 year maintenance plan</li>
         </ul>
       </div>
     </div>
@@ -205,11 +206,11 @@ const description =
         <h2>Tell us about your lot</h2>
         <p class="lede" style="margin-top:14px;">
           Send the property address and what you need. We do the measuring, and you hear back
-          within one business day with a written breakdown — materials and labor, no mystery numbers.
+          within one business day with a clear written quote, no mystery numbers.
         </p>
         <ul style="margin:20px 0 0 18px; line-height:2.1;">
-          <li>Free, no-obligation quote with a RemarkaReport™ lot assessment</li>
-          <li>Written materials &amp; labor breakdown</li>
+          <li>Free, no-obligation quote with a lot check</li>
+          <li>One clear written price for each part of the job</li>
           <li>Scheduled around your business hours</li>
         </ul>
       </div>
